@@ -1,50 +1,175 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Fika — identidade "Marginália"
+   Papel creme, tinta azul de caneta-tinteiro, margem vermelha de caderno,
+   marca-texto amarelo. Spec: docs/superpowers/specs/2026-12-03-identidade-marginalia-design.md
+   ========================================================================== */
+
 :root {
-  --background: #f6f3ec;
-  --surface: #fcfbf8;
-  --surface-subtle: #ede7dc;
-  --foreground: #181614;
-  --ink-muted: #57524b;
-  --ink-faint: #878075;
-  --border-warm: #dfd8cc;
-  --accent: #9a3412;
-  --accent-soft: #f3e5de;
-  --sage: #2d5a43;
-  --sage-soft: #e4ede8;
+  --paper: #f7f2e7;
+  --paper-raised: #fffdf7;
+  --paper-shade: #efe7d6;
+  --rule: #e1d8c4;
+  --ink-strong: #1d2433;
+  --ink: #23408e;
+  --ink-soft: #4a5164;
+  --ink-faint: #6e6452;
+  --margin: #c44840;
+  --highlighter: #fcd34d;
+  --highlighter-soft: #fde68a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-surface-subtle: var(--surface-subtle);
-  --color-foreground: var(--foreground);
-  --color-ink-muted: var(--ink-muted);
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-shade: var(--paper-shade);
+  --color-rule: var(--rule);
+  --color-ink-strong: var(--ink-strong);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
   --color-ink-faint: var(--ink-faint);
-  --color-border-warm: var(--border-warm);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-sage: var(--sage);
-  --color-sage-soft: var(--sage-soft);
+  --color-margin: var(--margin);
+  --color-highlighter: var(--highlighter);
+  --color-highlighter-soft: var(--highlighter-soft);
   --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-newsreader), Georgia, Cambria, "Times New Roman", serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-hand: var(--font-caveat), "Bradley Hand", "Segoe Print", cursive;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background-color: var(--paper);
+  color: var(--ink-strong);
 }
 
 ::selection {
-  background: var(--accent-soft);
-  color: var(--foreground);
+  background: var(--highlighter-soft);
+  color: var(--ink-strong);
+}
+
+/* Textura de papel: pontilhado sutil, sem imagem. */
+.paper-texture {
+  background-image: radial-gradient(rgba(120, 95, 50, 0.055) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+/* Linha vermelha de margem de caderno. O pai precisa de position: relative. */
+.margin-rule::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 12px;
+  width: 1px;
+  background: color-mix(in srgb, var(--margin) 40%, transparent);
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .margin-rule::before {
+    left: 64px;
+  }
+}
+
+/* Marca-texto. Anima ao entrar na tela quando o navegador suporta
+   scroll-driven animations; caso contrário aparece já pintado. */
+.highlight,
+.highlight-static {
+  background-image: linear-gradient(
+    104deg,
+    transparent 1.5%,
+    var(--highlighter-soft) 3%,
+    var(--highlighter) 96%,
+    transparent 98%
+  );
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 100% 62%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.12em;
+}
+@keyframes highlight-paint {
+  from {
+    background-size: 0% 62%;
+  }
+  to {
+    background-size: 100% 62%;
+  }
+}
+@supports (animation-timeline: view()) {
+  .highlight {
+    animation: highlight-paint linear both;
+    animation-timeline: view();
+    animation-range: entry 40% cover 35%;
+  }
+}
+
+/* Pilha de folhas sob um card. */
+.page-stack {
+  box-shadow:
+    0 1px 0 var(--rule),
+    0 3px 0 -1px var(--paper-raised),
+    0 4px 0 -1px var(--rule),
+    0 6px 0 -2px var(--paper-raised),
+    0 7px 0 -2px var(--rule);
+}
+
+/* Orelha de página no canto superior direito. Cresce no hover de .group. */
+.dog-ear {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 22px 22px 0;
+  border-color: transparent var(--paper) var(--paper-shade) transparent;
+  filter: drop-shadow(-1px 1px 0 var(--rule));
+  transition: border-width 0.25s ease;
+  pointer-events: none;
+}
+.group:hover .dog-ear,
+.group:focus-visible .dog-ear {
+  border-width: 0 34px 34px 0;
+}
+
+/* Letra capitular. */
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 3.4em;
+  line-height: 0.82;
+  padding: 0.08em 0.1em 0 0;
+  color: var(--ink);
+}
+
+/* Hachura de trecho ainda não lido (spoiler). */
+.spoiler-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 6px,
+    color-mix(in srgb, var(--ink) 6%, transparent) 6px 12px
+  );
 }
 
 .book-cover-shadow {
   box-shadow:
-    inset 4px 0 6px -2px rgba(24, 22, 20, 0.18),
+    inset 4px 0 6px -2px rgba(29, 36, 51, 0.18),
     inset 1px 0 0 rgba(255, 255, 255, 0.28),
-    0 1px 2px rgba(24, 22, 20, 0.08),
-    0 8px 20px -6px rgba(24, 22, 20, 0.22);
+    0 1px 2px rgba(29, 36, 51, 0.08),
+    0 8px 20px -6px rgba(29, 36, 51, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    animation-timeline: auto !important;
+  }
+  .highlight {
+    animation: none !important;
+    background-size: 100% 62%;
+  }
 }

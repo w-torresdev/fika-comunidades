@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Newsreader, Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
+import { Newsreader, Plus_Jakarta_Sans, Caveat } from "next/font/google";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -16,9 +16,10 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const caveat = Caveat({
+  variable: "--font-caveat",
   subsets: ["latin"],
+  weight: ["500", "700"],
   display: "swap",
 });
 
@@ -35,9 +36,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${newsreader.variable} ${plusJakartaSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${newsreader.variable} ${plusJakartaSans.variable} ${caveat.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="paper-texture min-h-full flex flex-col bg-paper text-ink-strong">{children}</body>
     </html>
   );
 }
