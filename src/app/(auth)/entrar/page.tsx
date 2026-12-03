@@ -17,9 +17,9 @@ export default function EntrarPage() {
           <Coffee className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
           Fika
         </span>
-        <h1 className="mt-4 text-2xl font-bold tracking-tight text-stone-900">Entrar no Fika</h1>
+        <h1 className="mt-4 text-2xl font-bold tracking-tight text-stone-900">Entrar</h1>
         <p className="mt-1 text-sm text-stone-600">
-          Acesse seus clubes de leitura e estante pessoal.
+          Bom te ver de volta.
         </p>
 
         <form action={formAction} className="mt-6 space-y-4">

@@ -17,9 +17,9 @@ export default function CadastroPage() {
           <Coffee className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
           Fika
         </span>
-        <h1 className="mt-4 text-2xl font-bold tracking-tight text-stone-900">Criar conta no Fika</h1>
+        <h1 className="mt-4 text-2xl font-bold tracking-tight text-stone-900">Criar conta</h1>
         <p className="mt-1 text-sm text-stone-600">
-          Comece sua jornada literária em clubes de leitura sem spoilers.
+          Leva menos de um minuto.
         </p>
 
         <form action={formAction} className="mt-6 space-y-4">

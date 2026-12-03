@@ -133,11 +133,11 @@ async function ProfileContent({ params }: Props) {
 
         {!canViewShelf ? (
           <p className="mt-4 text-sm text-stone-500">
-            Este leitor optou por manter a estante privada.
+            Estante fechada para visitantes.
           </p>
         ) : profile.userBooks.length === 0 ? (
           <p className="mt-4 text-sm text-stone-500">
-            Nenhum livro registrado na estante ainda.
+            Ainda não há livros por aqui.
           </p>
         ) : (
           <ul className="mt-4 grid gap-4 sm:grid-cols-2">

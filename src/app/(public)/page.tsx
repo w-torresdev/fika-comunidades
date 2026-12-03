@@ -8,7 +8,6 @@ import {
   Lock,
   MessageSquare,
   ShieldCheck,
-  Sparkles,
   Users,
 } from "lucide-react";
 import { db } from "@/lib/db";
@@ -114,15 +113,15 @@ export default function HomePage() {
         <div className="lg:col-span-7">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3.5 py-1 text-xs font-medium text-amber-900">
             <Coffee className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
-            Clubes do livro organizados, sem spoilers
+            Clubes de leitura sem spoiler
           </span>
           <h1 className="mt-5 text-4xl font-bold tracking-tight text-stone-900 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
-            Um café, um bom livro e uma conversa no ritmo certo.
+            Um café, um bom livro e papo no seu ritmo.
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-stone-600 sm:text-lg">
-            Centralize seu clube do livro com discussões por capítulo, trava
-            inteligente de spoilers vinculada à sua página atual, estante
-            coletiva e agenda de encontros.
+            Sabe quando você ainda está no começo do livro e já toma spoiler no
+            grupo? No Fika você marca a página em que parou e só vê comentários
+            até ali.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -130,14 +129,14 @@ export default function HomePage() {
               href="/cadastro"
               className="inline-flex items-center gap-2 rounded-xl bg-amber-800 px-6 py-3 text-sm font-semibold text-stone-50 shadow-sm transition hover:bg-amber-900"
             >
-              Começar gratuitamente
+              Criar conta
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/explorar"
               className="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-6 py-3 text-sm font-semibold text-stone-800 transition hover:bg-stone-50"
             >
-              Explorar clubes
+              Ver clubes
             </Link>
           </div>
 
@@ -201,11 +200,8 @@ export default function HomePage() {
       {/* Como funciona */}
       <section className="mt-24">
         <div className="max-w-2xl">
-          <span className="text-xs font-semibold uppercase tracking-wider text-amber-800">
-            Como funciona
-          </span>
-          <h2 className="mt-1 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
-            Feito para quem lê no próprio tempo
+          <h2 className="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+            Cada um lê no seu tempo
           </h2>
         </div>
 
@@ -215,11 +211,11 @@ export default function HomePage() {
               <ShieldCheck className="h-5 w-5" aria-hidden="true" />
             </div>
             <h3 className="mt-4 font-semibold text-stone-900">
-              Zero spoilers acidentais
+              Sem spoiler surpresa
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-stone-600">
-              Marque sua página atual e o servidor oculta automaticamente
-              discussões de capítulos à frente até você alcançá-los.
+              Atualize sua página e o Fika esconde automaticamente o que passa
+              dela. Quando você chegar lá, tudo destrava.
             </p>
           </div>
 
@@ -228,11 +224,11 @@ export default function HomePage() {
               <MessageSquare className="h-5 w-5" aria-hidden="true" />
             </div>
             <h3 className="mt-4 font-semibold text-stone-900">
-              Debates organizados
+              Clubes do seu jeito
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-stone-600">
-              Clubes públicos, restritos ou privados com tópicos por livro,
-              comentários aninhados e moderação dedicada.
+              Abra um clube público para todo mundo, restrito com aprovação ou
+              privado só para os amigos.
             </p>
           </div>
 
@@ -241,11 +237,11 @@ export default function HomePage() {
               <Calendar className="h-5 w-5" aria-hidden="true" />
             </div>
             <h3 className="mt-4 font-semibold text-stone-900">
-              Estante, resenhas e encontros
+              Estante e encontros
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-stone-600">
-              Acompanhe seu histórico de leitura no perfil público, escreva
-              resenhas e confirme presença nos encontros do clube.
+              Guarde o que já leu, deixe suas resenhas e combine os próximos
+              bate-papos do clube.
             </p>
           </div>
         </div>
@@ -258,13 +254,11 @@ export default function HomePage() {
 
       {/* CTA Final */}
       <section className="mt-24 rounded-3xl border border-stone-200 bg-stone-900 px-6 py-12 text-center text-stone-50 sm:px-12">
-        <Sparkles className="mx-auto h-6 w-6 text-amber-400" aria-hidden="true" />
-        <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
-          Pronto para abrir o próximo capítulo?
+        <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+          Bora ler junto?
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-sm text-stone-300 sm:text-base">
-          Crie sua conta gratuita, monte sua estante e participe de clubes de
-          leitura sem medo de spoilers.
+          Crie sua conta em segundos, monte sua estante e entre em um clube.
         </p>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
           <Link
