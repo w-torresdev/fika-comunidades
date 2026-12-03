@@ -1,14 +1,15 @@
-import Link from 'next/link';
-import { ArrowLeft, Globe, Lock } from 'lucide-react';
-import { requireAuth } from '@/lib/session';
-import { PageCard } from '@/components/ui/PageCard';
-import { Avatar } from '@/components/ui/Avatar';
-import { Badge } from '@/components/ui/Badge';
-import { SettingsForm } from './settings-form';
+import Link from "next/link";
+import { ArrowLeft, Globe, Lock } from "lucide-react";
+import { requireAuth } from "@/lib/session";
+import { PageCard } from "@/components/ui/PageCard";
+import { Avatar } from "@/components/ui/Avatar";
+import { Badge } from "@/components/ui/Badge";
+import { ChapterLabel } from "@/components/ui/ChapterLabel";
+import { SettingsForm } from "./settings-form";
 
 export default async function ConfiguracoesPage() {
   const user = await requireAuth();
-  const profileHref = user.username ? `/u/${user.username}` : '/';
+  const profileHref = user.username ? `/u/${user.username}` : "/";
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
@@ -17,15 +18,15 @@ export default async function ConfiguracoesPage() {
           <Link
             href={profileHref}
             prefetch={false}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-stone-600 transition hover:text-accent"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-soft transition hover:text-ink"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Voltar ao perfil
           </Link>
-          <h1 className="mt-2 font-serif text-3xl font-bold tracking-tight text-foreground">
+          <h1 className="mt-2 font-serif text-3xl font-normal tracking-tight text-ink-strong">
             Configurações do perfil
           </h1>
-          <p className="mt-1 text-sm text-stone-600">
+          <p className="mt-1 text-sm text-ink-soft">
             Gerencie suas informações públicas e a privacidade da sua estante.
           </p>
         </div>
@@ -35,32 +36,32 @@ export default async function ConfiguracoesPage() {
         <div className="lg:col-span-7">
           <PageCard padding="lg">
             <SettingsForm
-              initialName={user.name ?? ''}
-              initialBio={user.bio ?? ''}
-              initialImage={user.image ?? ''}
+              initialName={user.name ?? ""}
+              initialBio={user.bio ?? ""}
+              initialImage={user.image ?? ""}
               initialIsPublicShelf={user.isPublicShelf}
             />
           </PageCard>
         </div>
 
         <aside className="lg:col-span-5">
-          <PageCard padding="lg" className="bg-[#faf8f5]">
-            <p className="text-xs font-semibold uppercase tracking-wider text-accent">
+          <PageCard padding="lg" stack dogEar className="bg-paper-shade">
+            <ChapterLabel className="text-ink">
               Prévia do perfil público
-            </p>
+            </ChapterLabel>
             <div className="mt-4 flex items-center gap-4">
               <Avatar
                 src={user.image}
-                alt={user.name ?? `@${user.username ?? 'leitor'}`}
-                fallback={user.name ?? user.username ?? 'F'}
+                alt={user.name ?? `@${user.username ?? "leitor"}`}
+                fallback={user.name ?? user.username ?? "F"}
                 size="lg"
               />
               <div className="min-w-0">
-                <p className="truncate font-serif text-lg font-bold text-foreground">
-                  {user.name ?? `@${user.username ?? 'leitor'}`}
+                <p className="truncate font-serif text-lg font-normal text-ink-strong">
+                  {user.name ?? `@${user.username ?? "leitor"}`}
                 </p>
                 {user.username && (
-                  <p className="truncate text-sm font-medium text-accent">
+                  <p className="truncate text-sm font-medium text-ink">
                     @{user.username}
                   </p>
                 )}
@@ -68,15 +69,17 @@ export default async function ConfiguracoesPage() {
             </div>
 
             {user.bio ? (
-              <p className="mt-4 text-sm leading-relaxed text-stone-700">{user.bio}</p>
+              <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+                {user.bio}
+              </p>
             ) : (
-              <p className="mt-4 text-sm italic text-stone-400">
+              <p className="mt-4 font-serif text-sm italic text-ink-faint">
                 Sua bio aparecerá aqui quando você preencher ao lado.
               </p>
             )}
 
-            <div className="mt-5 flex items-center justify-between border-t border-border-warm pt-4">
-              <span className="text-xs font-medium text-stone-500">
+            <div className="mt-5 flex items-center justify-between border-t border-rule pt-4">
+              <span className="text-xs font-medium text-ink-faint">
                 Visibilidade da estante
               </span>
               {user.isPublicShelf ? (

@@ -1,4 +1,5 @@
 import type { HTMLAttributes } from "react";
+import { cn } from "@/lib/utils";
 
 export interface PageCardProps extends HTMLAttributes<HTMLElement> {
   as?: "div" | "article" | "section";
@@ -28,7 +29,12 @@ export function PageCard({
 }: PageCardProps) {
   return (
     <Tag
-      className={`relative border border-rule bg-paper-raised ${stack ? "page-stack" : ""} ${PADDING_CLASSES[padding]} ${className}`}
+      className={cn(
+        "relative border border-rule bg-paper-raised",
+        stack ? "page-stack" : "",
+        PADDING_CLASSES[padding],
+        className,
+      )}
       {...props}
     >
       {dogEar && <span className="dog-ear" aria-hidden="true" />}

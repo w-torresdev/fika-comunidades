@@ -12,6 +12,7 @@ import {
   registerUser,
   type AuthActionState,
 } from "@/app/(auth)/actions";
+import { FormError } from "@/components/ui/FormError";
 
 type AuthModalProps = {
   isOpen: boolean;
@@ -60,11 +61,11 @@ export function AuthModal({
 
   const [loginState, loginAction, isLoginPending] = useActionState(
     loginWithCredentials,
-    initialState
+    initialState,
   );
   const [registerState, registerAction, isRegisterPending] = useActionState(
     registerUser,
-    initialState
+    initialState,
   );
 
   if (!isOpen || !mounted) return null;
@@ -129,9 +130,9 @@ export function AuthModal({
         {tab === "login" ? (
           <form action={loginAction} className="space-y-4">
             {loginState.error && (
-              <div className="border-l-2 border-margin bg-margin/5 px-3.5 py-2.5 text-sm text-margin">
+              <FormError>
                 {loginState.error}
-              </div>
+              </FormError>
             )}
 
             <div>
@@ -184,9 +185,9 @@ export function AuthModal({
         ) : (
           <form action={registerAction} className="space-y-4">
             {registerState.error && (
-              <div className="border-l-2 border-margin bg-margin/5 px-3.5 py-2.5 text-sm text-margin">
+              <FormError>
                 {registerState.error}
-              </div>
+              </FormError>
             )}
 
             <div>
@@ -256,6 +257,6 @@ export function AuthModal({
         )}
       </div>
     </div>,
-    document.body
+    document.body,
   );
 }

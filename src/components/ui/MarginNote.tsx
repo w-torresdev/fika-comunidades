@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 export interface MarginNoteProps {
   children: ReactNode;
@@ -10,11 +11,18 @@ export interface MarginNoteProps {
  * Anotação à mão na margem. Só para telas de vitrine (máx. 2 por tela).
  * Decorativa: o conteúdo não deve carregar informação essencial.
  */
-export function MarginNote({ children, arrow = "none", className = "" }: MarginNoteProps) {
+export function MarginNote({
+  children,
+  arrow = "none",
+  className = "",
+}: MarginNoteProps) {
   return (
     <span
       aria-hidden="true"
-      className={`pointer-events-none inline-flex select-none flex-col font-hand text-[19px] font-medium leading-none text-ink -rotate-[4deg] ${className}`}
+      className={cn(
+        "pointer-events-none inline-flex select-none flex-col font-hand text-[19px] font-medium leading-none text-ink -rotate-[4deg]",
+        className,
+      )}
     >
       <span>{children}</span>
       {arrow !== "none" && (

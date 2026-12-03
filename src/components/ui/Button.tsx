@@ -1,5 +1,6 @@
 import { forwardRef, type ButtonHTMLAttributes } from "react";
 import { Loader2 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export type ButtonVariant = "primary" | "ink" | "outline" | "ghost" | "danger";
 export type ButtonSize = "sm" | "md" | "lg";
@@ -18,7 +19,8 @@ export const BUTTON_VARIANT_CLASSES: Record<ButtonVariant, string> = {
     "border border-rule bg-paper-raised text-ink-strong hover:border-ink/40 hover:text-ink disabled:opacity-60",
   ghost:
     "text-ink-soft hover:bg-paper-shade hover:text-ink-strong disabled:opacity-60",
-  danger: "bg-margin text-paper-raised hover:bg-margin/85 disabled:bg-margin/50",
+  danger:
+    "bg-margin text-paper-raised hover:bg-margin/85 disabled:bg-margin/50",
 };
 
 export const BUTTON_SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -34,9 +36,14 @@ export const BUTTON_BASE_CLASSES =
 export function buttonClasses(
   variant: ButtonVariant = "primary",
   size: ButtonSize = "md",
-  className = ""
+  className = "",
 ): string {
-  return `${BUTTON_BASE_CLASSES} ${BUTTON_VARIANT_CLASSES[variant]} ${BUTTON_SIZE_CLASSES[size]} ${className}`;
+  return cn(
+    BUTTON_BASE_CLASSES,
+    BUTTON_VARIANT_CLASSES[variant],
+    BUTTON_SIZE_CLASSES[size],
+    className,
+  );
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -50,7 +57,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       children,
       ...props
     },
-    ref
+    ref,
   ) => {
     return (
       <button
@@ -59,11 +66,13 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         className={buttonClasses(variant, size, className)}
         {...props}
       >
-        {isLoading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+        {isLoading && (
+          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+        )}
         {children}
       </button>
     );
-  }
+  },
 );
 
 Button.displayName = "Button";

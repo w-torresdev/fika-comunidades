@@ -8,11 +8,7 @@ async function AuthenticatedShell({ children }: { children: React.ReactNode }) {
   return <div className="flex-1">{children}</div>;
 }
 
-export default function AppLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-paper text-ink-strong">
       <Navbar />

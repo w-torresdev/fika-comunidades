@@ -8,7 +8,7 @@ import path from "node:path";
  * Spec: docs/superpowers/specs/2026-12-03-identidade-marginalia-design.md §4.2
  */
 const FORBIDDEN =
-  /\b(?:bg|text|border|ring|from|to|via|fill|stroke|divide|outline|decoration|placeholder)-(?:background|surface(?:-subtle)?|foreground|accent(?:-soft)?|sage(?:-soft)?|border-warm|ink-muted)\b|\bfont-mono\b|#[0-9a-fA-F]{6}\b|var\(--(?:accent|sage|foreground|surface|border-warm)/;
+  /\b(?:bg|text|border|ring|from|to|via|fill|stroke|divide|outline|decoration|placeholder)-(?:background|surface(?:-subtle)?|foreground|accent(?:-soft)?|sage(?:-soft)?|border-warm|ink-muted)\b|\bfont-mono\b|#[0-9a-fA-F]{6}\b|\b(?:bg|text|border|ring|from|to|via|fill|stroke|divide|outline|decoration|placeholder)-(?:stone|gray|slate|zinc|neutral|rose|red|amber|yellow|emerald|green|blue|orange|indigo|sky|teal)-\d{2,3}\b|var\(--(?:accent|sage|foreground|surface|border-warm)/;
 
 function tsxFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {

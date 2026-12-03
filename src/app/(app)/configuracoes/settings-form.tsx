@@ -10,6 +10,7 @@ import {
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
+import { FormError } from "@/components/ui/FormError";
 
 type SettingsFormProps = {
   initialName: string;
@@ -28,7 +29,7 @@ export function SettingsForm({
 }: SettingsFormProps) {
   const [state, formAction, isPending] = useActionState(
     updateProfileSettings,
-    initialState
+    initialState,
   );
   const [imageUrl, setImageUrl] = useState(initialImage);
   const [isUploading, setIsUploading] = useState(false);
@@ -61,12 +62,12 @@ export function SettingsForm({
     <div className="mt-6 space-y-6">
       <form action={formAction} className="space-y-4">
         {state.error && (
-          <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-800">
+          <FormError>
             {state.error}
-          </div>
+          </FormError>
         )}
         {state.success && (
-          <div className="rounded-lg border border-sage/30 bg-sage-soft px-3.5 py-2.5 text-sm text-sage">
+          <div className="rounded-[3px] border border-ink/30 bg-paper-shade px-3.5 py-2.5 text-sm text-ink">
             {state.success}
           </div>
         )}
@@ -74,7 +75,7 @@ export function SettingsForm({
         <div>
           <label
             htmlFor="name"
-            className="block text-sm font-medium text-foreground"
+            className="block text-sm font-medium text-ink-strong"
           >
             Nome
           </label>
@@ -93,7 +94,7 @@ export function SettingsForm({
         <div>
           <label
             htmlFor="bio"
-            className="block text-sm font-medium text-foreground"
+            className="block text-sm font-medium text-ink-strong"
           >
             Bio
           </label>
@@ -103,7 +104,7 @@ export function SettingsForm({
             rows={3}
             maxLength={280}
             defaultValue={initialBio}
-            className="mt-1.5 w-full rounded-lg border border-border-warm bg-surface px-3.5 py-2.5 text-sm text-foreground placeholder:text-ink-faint transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="mt-1.5 w-full rounded-t-[3px] border border-b-2 border-rule border-b-ink-soft/40 bg-paper-raised px-3.5 py-2.5 text-sm text-ink-strong placeholder:text-ink-faint transition focus-visible:border-b-ink focus-visible:outline-none"
             placeholder="Conte sobre seus gêneros favoritos..."
           />
         </div>
@@ -111,7 +112,7 @@ export function SettingsForm({
         <div>
           <label
             htmlFor="image"
-            className="block text-sm font-medium text-foreground"
+            className="block text-sm font-medium text-ink-strong"
           >
             Foto de perfil
           </label>
@@ -122,7 +123,7 @@ export function SettingsForm({
               fallback={initialName || "F"}
               size="lg"
             />
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-border-warm bg-surface px-3.5 py-2 text-xs font-medium text-foreground transition hover:bg-surface-subtle/60">
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-[3px] border border-rule bg-paper-raised px-3.5 py-2 text-xs font-medium text-ink-strong transition hover:bg-paper-shade/60">
               <Upload className="h-4 w-4" aria-hidden="true" />
               <span>{isUploading ? "Enviando..." : "Escolher imagem"}</span>
               <input
@@ -135,7 +136,7 @@ export function SettingsForm({
             </label>
           </div>
           {uploadError && (
-            <p className="mt-1.5 text-xs text-rose-700">{uploadError}</p>
+            <p className="mt-1.5 text-xs text-margin">{uploadError}</p>
           )}
           <Input
             id="image"
@@ -153,9 +154,9 @@ export function SettingsForm({
             type="checkbox"
             name="isPublicShelf"
             defaultChecked={initialIsPublicShelf}
-            className="h-4 w-4 rounded border-border-warm accent-accent"
+            className="h-4 w-4 rounded border-rule accent-ink"
           />
-          <span className="text-sm text-ink-muted">
+          <span className="text-sm text-ink-soft">
             Tornar minha estante de leitura pública no perfil
           </span>
         </label>
@@ -171,7 +172,7 @@ export function SettingsForm({
         </Button>
       </form>
 
-      <div className="border-t border-border-warm pt-5">
+      <div className="border-t border-rule pt-5">
         <form action={logoutAction}>
           <Button type="submit" variant="outline" size="md" className="w-full">
             Sair da conta

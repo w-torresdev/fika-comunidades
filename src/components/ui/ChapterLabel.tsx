@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 /** Sobretítulo de seção, como abertura de capítulo: "Capítulo I — onde tudo começa". */
 export function ChapterLabel({
@@ -11,7 +12,9 @@ export function ChapterLabel({
   className?: string;
 }) {
   return (
-    <Tag className={`font-serif text-[15px] italic text-ink-faint ${className}`}>
+    <Tag
+      className={cn("font-serif text-[15px] italic text-ink-faint", className)}
+    >
       {children}
     </Tag>
   );

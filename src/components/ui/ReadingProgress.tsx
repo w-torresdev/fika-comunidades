@@ -1,4 +1,5 @@
 import { readingProgress } from "@/lib/reading";
+import { cn } from "@/lib/utils";
 
 export interface ReadingProgressProps {
   current: number;
@@ -18,14 +19,19 @@ export function ReadingProgress({
 
   if (p.total === null) {
     return (
-      <p className={`text-xs tabular-nums text-ink-faint ${className}`}>
+      <p className={cn("text-xs tabular-nums text-ink-faint", className)}>
         p. {p.current}
       </p>
     );
   }
 
   return (
-    <div className={`flex items-center gap-3 text-[11px] tabular-nums text-ink-faint ${className}`}>
+    <div
+      className={cn(
+        "flex items-center gap-3 text-[11px] tabular-nums text-ink-faint",
+        className,
+      )}
+    >
       <span>p. {p.current}</span>
       <div
         role="progressbar"
@@ -36,7 +42,10 @@ export function ReadingProgress({
         aria-valuetext={`Página ${p.current} de ${p.total} (${p.percent}%)`}
         className="relative h-[2px] flex-1 bg-rule"
       >
-        <div className="absolute inset-y-0 left-0 bg-ink" style={{ width: `${p.percent}%` }} />
+        <div
+          className="absolute inset-y-0 left-0 bg-ink"
+          style={{ width: `${p.percent}%` }}
+        />
         <span
           aria-hidden="true"
           className="absolute -top-[9px] h-[18px] w-2 -translate-x-1/2 bg-margin [clip-path:polygon(0_0,100%_0,100%_100%,50%_75%,0_100%)]"

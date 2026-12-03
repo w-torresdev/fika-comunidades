@@ -1,4 +1,5 @@
 import type { HTMLAttributes } from "react";
+import { cn } from "@/lib/utils";
 
 export type BadgeVariant = "default" | "ink" | "margin" | "highlight";
 
@@ -22,7 +23,11 @@ export function Badge({
 }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-[2px] border px-2 py-0.5 text-[11px] font-semibold tracking-wide ${VARIANT_CLASSES[variant]} ${className}`}
+      className={cn(
+        "inline-flex items-center gap-1 whitespace-nowrap rounded-[2px] border px-2 py-0.5 text-[11px] font-semibold tracking-wide",
+        VARIANT_CLASSES[variant],
+        className,
+      )}
       {...props}
     >
       {children}

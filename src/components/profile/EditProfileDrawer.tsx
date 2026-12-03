@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Settings, X } from "lucide-react";
 import { SettingsForm } from "@/app/(app)/configuracoes/settings-form";
 import { Button } from "@/components/ui/Button";
+import { ChapterLabel } from "@/components/ui/ChapterLabel";
 
 type EditProfileDrawerProps = {
   initialName: string;
@@ -65,9 +66,7 @@ export function EditProfileDrawer({
           >
             <div className="flex items-center justify-between border-b border-rule pb-4">
               <div>
-                <p className="font-serif text-[14px] italic text-ink">
-                  Ex-Libris
-                </p>
+                <ChapterLabel className="text-ink">Ex-Libris</ChapterLabel>
                 <h2
                   id="drawer-profile-title"
                   className="font-serif text-2xl font-normal text-ink-strong"

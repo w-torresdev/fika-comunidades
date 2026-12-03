@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 /** Marca-texto. Anima ao entrar na tela (só em vitrine); `animated={false}` fica estático. */
 export function Highlight({
@@ -11,7 +12,9 @@ export function Highlight({
   className?: string;
 }) {
   return (
-    <span className={`${animated ? "highlight" : "highlight-static"} ${className}`}>
+    <span
+      className={cn(animated ? "highlight" : "highlight-static", className)}
+    >
       {children}
     </span>
   );
