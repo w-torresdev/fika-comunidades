@@ -46,7 +46,7 @@ export function SettingsForm({
             minLength={2}
             maxLength={80}
             defaultValue={initialName}
-            className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-stone-900 focus:outline-none"
+            className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-800 focus:outline-none"
           />
         </div>
 
@@ -60,7 +60,7 @@ export function SettingsForm({
             rows={3}
             maxLength={280}
             defaultValue={initialBio}
-            className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-stone-900 focus:outline-none"
+            className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-800 focus:outline-none"
             placeholder="Conte sobre seus gêneros favoritos..."
           />
         </div>
@@ -74,7 +74,7 @@ export function SettingsForm({
             name="image"
             type="url"
             defaultValue={initialImage}
-            className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-stone-900 focus:outline-none"
+            className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-800 focus:outline-none"
             placeholder="https://..."
           />
         </div>

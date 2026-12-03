@@ -2,6 +2,7 @@
 
 import { useActionState } from 'react';
 import Link from 'next/link';
+import { Coffee } from 'lucide-react';
 import { loginWithCredentials, type AuthActionState } from '@/app/(auth)/actions';
 
 const initialState: AuthActionState = {};
@@ -11,8 +12,12 @@ export default function EntrarPage() {
 
   return (
     <main className="mx-auto flex min-h-[80vh] max-w-md flex-col justify-center px-4 py-12">
-      <div className="rounded-2xl border border-stone-200 bg-white p-8 shadow-sm">
-        <h1 className="text-2xl font-bold tracking-tight text-stone-900">Entrar no Fika</h1>
+      <div className="rounded-3xl border border-stone-200 bg-white p-8 shadow-sm">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-900">
+          <Coffee className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
+          Fika
+        </span>
+        <h1 className="mt-4 text-2xl font-bold tracking-tight text-stone-900">Entrar no Fika</h1>
         <p className="mt-1 text-sm text-stone-600">
           Acesse seus clubes de leitura e estante pessoal.
         </p>
@@ -34,7 +39,7 @@ export default function EntrarPage() {
               type="email"
               required
               autoComplete="email"
-              className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-stone-900 focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-800 focus:outline-none"
               placeholder="voce@exemplo.com"
             />
           </div>
@@ -49,14 +54,14 @@ export default function EntrarPage() {
               type="password"
               required
               autoComplete="current-password"
-              className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:border-stone-900 focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-800 focus:outline-none"
             />
           </div>
 
           <button
             type="submit"
             disabled={isPending}
-            className="w-full rounded-lg bg-stone-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-stone-800 disabled:opacity-50"
+            className="w-full rounded-xl bg-amber-800 px-4 py-2.5 text-sm font-semibold text-stone-50 shadow-sm transition hover:bg-amber-900 disabled:opacity-50"
           >
             {isPending ? 'Entrando...' : 'Entrar'}
           </button>
@@ -64,7 +69,7 @@ export default function EntrarPage() {
 
         <p className="mt-6 text-center text-sm text-stone-600">
           Ainda não tem conta?{' '}
-          <Link href="/cadastro" className="font-medium text-stone-900 underline">
+          <Link href="/cadastro" className="font-semibold text-amber-900 underline">
             Criar conta
           </Link>
         </p>
