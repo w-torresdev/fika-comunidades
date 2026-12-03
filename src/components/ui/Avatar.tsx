@@ -34,14 +34,14 @@ export function Avatar({
         alt={alt}
         width={px}
         height={px}
-        className={`shrink-0 rounded-full border border-border-warm object-cover ${cls} ${className}`}
+        className={`shrink-0 rounded-full border border-rule object-cover ${cls} ${className}`}
       />
     );
   }
 
   return (
     <div
-      className={`flex shrink-0 items-center justify-center rounded-full border border-border-warm bg-accent-soft font-serif font-normal text-accent ${cls} ${className}`}
+      className={`flex shrink-0 items-center justify-center rounded-full border border-rule bg-paper-shade font-serif font-normal text-ink ${cls} ${className}`}
       aria-label={alt}
     >
       {initial}

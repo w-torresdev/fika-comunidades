@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowLeft, Globe, Lock } from 'lucide-react';
 import { requireAuth } from '@/lib/session';
-import { Card } from '@/components/ui/Card';
+import { PageCard } from '@/components/ui/PageCard';
 import { Avatar } from '@/components/ui/Avatar';
 import { Badge } from '@/components/ui/Badge';
 import { SettingsForm } from './settings-form';
@@ -33,18 +33,18 @@ export default async function ConfiguracoesPage() {
 
       <div className="grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <Card padding="lg">
+          <PageCard padding="lg">
             <SettingsForm
               initialName={user.name ?? ''}
               initialBio={user.bio ?? ''}
               initialImage={user.image ?? ''}
               initialIsPublicShelf={user.isPublicShelf}
             />
-          </Card>
+          </PageCard>
         </div>
 
         <aside className="lg:col-span-5">
-          <Card padding="lg" className="bg-[#faf8f5]">
+          <PageCard padding="lg" className="bg-[#faf8f5]">
             <p className="text-xs font-semibold uppercase tracking-wider text-accent">
               Prévia do perfil público
             </p>
@@ -80,18 +80,18 @@ export default async function ConfiguracoesPage() {
                 Visibilidade da estante
               </span>
               {user.isPublicShelf ? (
-                <Badge variant="success">
+                <Badge variant="ink">
                   <Globe className="h-3 w-3" aria-hidden="true" />
                   Pública
                 </Badge>
               ) : (
-                <Badge variant="neutral">
+                <Badge variant="default">
                   <Lock className="h-3 w-3" aria-hidden="true" />
                   Privada
                 </Badge>
               )}
             </div>
-          </Card>
+          </PageCard>
         </aside>
       </div>
     </main>

@@ -19,11 +19,11 @@ const STATUS_BADGE: Record<
   string,
   { label: string; variant: BadgeProps["variant"] }
 > = {
-  READING: { label: "Lendo", variant: "accent" },
-  COMPLETED: { label: "Lido", variant: "success" },
+  READING: { label: "Lendo", variant: "highlight" },
+  COMPLETED: { label: "Lido", variant: "ink" },
   WANT_TO_READ: { label: "Quero ler", variant: "default" },
-  PAUSED: { label: "Pausado", variant: "neutral" },
-  ABANDONED: { label: "Abandonado", variant: "neutral" },
+  PAUSED: { label: "Pausado", variant: "default" },
+  ABANDONED: { label: "Abandonado", variant: "default" },
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -361,7 +361,7 @@ async function ProfileContent({ params }: Props) {
                     />
                     <div className="flex min-w-0 flex-1 flex-col justify-between">
                       <div>
-                        <Badge variant={badge.variant} mono>
+                        <Badge variant={badge.variant}>
                           {badge.label}
                         </Badge>
                         <h3 className="mt-2 line-clamp-2 font-serif text-base font-normal leading-snug text-foreground">

@@ -44,17 +44,17 @@ export function BrandMark({
         />
         <path
           d="M17.5 5V13.5L19.25 12L21 13.5V5"
-          fill="var(--accent)"
-          stroke="var(--accent)"
+          fill="var(--margin)"
+          stroke="var(--margin)"
           strokeWidth="1.1"
           strokeLinejoin="round"
         />
       </svg>
       {showWordmark && (
         <span
-          className={`font-serif font-normal tracking-tight text-foreground ${TEXT_SIZES[size]}`}
+          className={`font-serif font-normal tracking-tight text-ink-strong ${TEXT_SIZES[size]}`}
         >
-          Fika<span className="text-accent">.</span>
+          Fika<span className="text-margin">.</span>
         </span>
       )}
     </span>

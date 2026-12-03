@@ -53,7 +53,7 @@ export function BookCover({
 
   return (
     <div
-      className={`relative shrink-0 overflow-hidden rounded-l-[2px] rounded-r-[6px] border border-border-warm/80 bg-surface-subtle book-cover-shadow after:pointer-events-none after:absolute after:inset-y-0 after:left-0 after:w-[5px] after:bg-gradient-to-r after:from-black/15 after:via-white/20 after:to-transparent ${cls} ${className}`}
+      className={`relative shrink-0 overflow-hidden rounded-l-[2px] rounded-r-[6px] border border-rule bg-paper-shade book-cover-shadow after:pointer-events-none after:absolute after:inset-y-0 after:left-0 after:w-[5px] after:bg-gradient-to-r after:from-black/15 after:via-white/20 after:to-transparent ${cls} ${className}`}
     >
       {coverUrl ? (
         <Image
@@ -66,14 +66,14 @@ export function BookCover({
         />
       ) : (
         <div
-          className={`flex h-full w-full flex-col items-center justify-between bg-surface-subtle text-center ${titleCls}`}
+          className={`flex h-full w-full flex-col items-center justify-between bg-paper-shade text-center ${titleCls}`}
           aria-label={`Capa de ${title}`}
         >
-          <span className="h-px w-4 bg-accent/50" aria-hidden="true" />
-          <span className="line-clamp-4 font-serif font-medium text-foreground">
+          <span className="h-px w-4 bg-margin/60" aria-hidden="true" />
+          <span className="line-clamp-4 font-serif font-medium text-ink-strong">
             {title}
           </span>
-          <span className="h-px w-4 bg-border-warm" aria-hidden="true" />
+          <span className="h-px w-4 bg-rule" aria-hidden="true" />
         </div>
       )}
     </div>

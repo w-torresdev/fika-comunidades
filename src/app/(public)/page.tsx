@@ -76,7 +76,7 @@ async function FeaturedClubs() {
                 )}
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <Badge variant="success" mono>
+                    <Badge variant="ink">
                       Público
                     </Badge>
                     <span className="font-mono text-[11px] uppercase tracking-wider text-ink-faint">
@@ -194,7 +194,7 @@ export default function HomePage() {
                   Clube da Esquina Literária
                 </h2>
               </div>
-              <Badge variant="accent" mono>
+              <Badge variant="margin">
                 QUI · 20H
               </Badge>
             </div>
