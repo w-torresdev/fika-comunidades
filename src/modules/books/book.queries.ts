@@ -25,6 +25,7 @@ export async function getPublicBookBySlug(slug: string) {
               slug: true,
               name: true,
               description: true,
+              avatarUrl: true,
               privacy: true,
               memberCount: true,
             },

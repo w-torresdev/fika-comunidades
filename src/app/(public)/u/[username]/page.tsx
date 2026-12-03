@@ -67,7 +67,6 @@ async function ProfileContent({ params }: Props) {
         createdAt: true,
         _count: {
           select: {
-            memberships: { where: { status: "ACTIVE" } },
             reviews: true,
             userBooks: { where: { status: "COMPLETED" } },
           },
@@ -75,9 +74,8 @@ async function ProfileContent({ params }: Props) {
         memberships: {
           where: {
             status: "ACTIVE",
-            club: { privacy: "PUBLIC" },
+            club: { deletedAt: null },
           },
-          take: 6,
           orderBy: { joinedAt: "desc" },
           select: {
             id: true,
@@ -86,7 +84,18 @@ async function ProfileContent({ params }: Props) {
                 id: true,
                 slug: true,
                 name: true,
+                avatarUrl: true,
+                privacy: true,
                 memberCount: true,
+                books: {
+                  where: { status: "CURRENT" },
+                  take: 1,
+                  select: {
+                    book: {
+                      select: { title: true },
+                    },
+                  },
+                },
               },
             },
           },
@@ -121,6 +130,9 @@ async function ProfileContent({ params }: Props) {
 
   const isOwner = currentUser?.id === profile.id;
   const canViewShelf = profile.isPublicShelf || isOwner;
+  const visibleMemberships = isOwner
+    ? profile.memberships
+    : profile.memberships.filter((m) => m.club.privacy !== "PRIVATE");
   const joinedLabel = new Intl.DateTimeFormat("pt-BR", {
     month: "short",
     year: "numeric",
@@ -182,8 +194,8 @@ async function ProfileContent({ params }: Props) {
               </p>
             </div>
             <div className="px-4 sm:px-6">
-              <p className="font-serif text-2xl font-normal text-ink-strong sm:text-3xl">
-                {profile._count.memberships}
+              <p className="font-serif text-2xl font-normal text-ink-strong sm:text-3xl tabular-nums">
+                {visibleMemberships.length}
               </p>
               <p className="mt-0.5 font-serif text-[14px] italic text-ink-faint">
                 Clubes ativos
@@ -265,40 +277,74 @@ async function ProfileContent({ params }: Props) {
                   <ChapterLabel as="span">Clubes de que participa</ChapterLabel>
                 </h2>
                 <span className="text-xs tabular-nums text-ink-faint">
-                  {profile.memberships.length}
+                  {visibleMemberships.length}
                 </span>
               </div>
 
-              {profile.memberships.length === 0 ? (
+              {visibleMemberships.length === 0 ? (
                 <p className="mt-4 text-sm text-ink-soft">
-                  Nenhum clube público listado.
+                  Nenhum clube listado.
                 </p>
               ) : (
                 <ul className="mt-3 divide-y divide-rule">
-                  {profile.memberships.map(({ id, club }) => (
-                    <li key={id}>
-                      <Link
-                        href={`/c/${club.slug}`}
-                        prefetch={false}
-                        className="group flex items-center justify-between gap-3 py-3 transition-colors"
-                      >
-                        <div className="min-w-0">
-                          <p className="truncate font-serif text-base text-ink-strong transition-colors group-hover:text-ink">
-                            {club.name}
-                          </p>
-                          <p className="mt-0.5 flex items-center gap-1 font-serif text-[14px] italic text-ink-faint">
-                            <Users className="h-3 w-3" aria-hidden="true" />
-                            {club.memberCount}{" "}
-                            {club.memberCount === 1 ? "leitor" : "leitores"}
-                          </p>
-                        </div>
-                        <ArrowRight
-                          className="h-4 w-4 shrink-0 text-ink-faint transition-transform group-hover:translate-x-0.5 group-hover:text-ink"
-                          aria-hidden="true"
-                        />
-                      </Link>
-                    </li>
-                  ))}
+                  {visibleMemberships.slice(0, 10).map(({ id, club }) => {
+                    const currentBook = club.books[0]?.book;
+                    return (
+                      <li key={id}>
+                        <Link
+                          href={`/c/${club.slug}`}
+                          prefetch={false}
+                          className="group flex items-center justify-between gap-3 py-3 transition-colors"
+                        >
+                          <div className="flex min-w-0 items-center gap-3">
+                            <Avatar
+                              src={club.avatarUrl}
+                              alt={club.name}
+                              fallback={club.name}
+                              size="sm"
+                            />
+                            <div className="min-w-0">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <p className="truncate font-serif text-base text-ink-strong transition-colors group-hover:text-ink">
+                                  {club.name}
+                                </p>
+                                {club.privacy === "PRIVATE" && (
+                                  <Badge variant="default">Privado</Badge>
+                                )}
+                                {club.privacy === "RESTRICTED" && (
+                                  <Badge variant="default">Restrito</Badge>
+                                )}
+                              </div>
+                              <p className="mt-0.5 flex flex-wrap items-center gap-1 font-serif text-[14px] italic text-ink-faint">
+                                {currentBook ? (
+                                  <span>
+                                    lendo{" "}
+                                    <span className="not-italic text-ink-soft">
+                                      {currentBook.title}
+                                    </span>{" "}
+                                    ·
+                                  </span>
+                                ) : (
+                                  <span>sem leitura atual ·</span>
+                                )}
+                                <span className="inline-flex items-center gap-1">
+                                  <Users className="h-3 w-3" aria-hidden="true" />
+                                  <span className="tabular-nums">
+                                    {club.memberCount}
+                                  </span>{" "}
+                                  {club.memberCount === 1 ? "leitor" : "leitores"}
+                                </span>
+                              </p>
+                            </div>
+                          </div>
+                          <ArrowRight
+                            className="h-4 w-4 shrink-0 text-ink-faint transition-transform group-hover:translate-x-0.5 group-hover:text-ink"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
             </section>

@@ -1,8 +1,11 @@
 import { Suspense } from "react";
+import { cacheLife, cacheTag } from "next/cache";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { CACHE_TAGS } from "@/lib/cache-tags";
 import { db } from "@/lib/db";
 import { AuthModalTrigger } from "@/components/auth/AuthModalTrigger";
+import { Avatar } from "@/components/ui/Avatar";
 import { BookCover } from "@/components/ui/BookCover";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
@@ -18,8 +21,10 @@ import { SpoilerVeil } from "@/components/ui/SpoilerVeil";
 
 async function FeaturedClubs() {
   "use cache";
+  cacheTag(CACHE_TAGS.exploreClubs);
+  cacheLife("minutes");
   const clubs = await db.club.findMany({
-    where: { privacy: "PUBLIC" },
+    where: { privacy: { in: ["PUBLIC", "RESTRICTED"] }, deletedAt: null },
     take: 3,
     orderBy: { memberCount: "desc" },
     select: {
@@ -27,6 +32,8 @@ async function FeaturedClubs() {
       slug: true,
       name: true,
       description: true,
+      avatarUrl: true,
+      privacy: true,
       memberCount: true,
       books: {
         where: { status: "CURRENT" },
@@ -79,30 +86,54 @@ async function FeaturedClubs() {
                 stack
                 className="flex h-full flex-col justify-between transition group-hover:-translate-y-0.5 group-focus-visible:ring-2 group-focus-visible:ring-ink"
               >
-                <div className="flex gap-4">
-                  {currentBook && (
+                <div>
+                  <div className="flex items-start gap-3.5">
+                    <Avatar
+                      src={club.avatarUrl}
+                      alt={club.name}
+                      fallback={club.name}
+                      size="md"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <Badge
+                        variant={
+                          club.privacy === "RESTRICTED" ? "default" : "ink"
+                        }
+                      >
+                        {club.privacy === "RESTRICTED"
+                          ? "Restrito · aprovação"
+                          : "Público"}
+                      </Badge>
+                      <h3 className="mt-2 font-serif text-xl font-normal leading-snug transition-colors group-hover:text-ink">
+                        {club.name}
+                      </h3>
+                    </div>
+                  </div>
+
+                  {club.description && (
+                    <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-ink-soft">
+                      {club.description}
+                    </p>
+                  )}
+                </div>
+
+                <div className="mt-5 flex items-center gap-3 border-t border-rule pt-3.5">
+                  {currentBook ? (
                     <BookCover
                       title={currentBook.title}
                       coverUrl={currentBook.coverUrl}
                       author={currentBook.authors[0]}
-                      size="sm"
+                      size="xs"
                     />
+                  ) : (
+                    <div
+                      aria-hidden="true"
+                      className="flex h-[60px] w-10 shrink-0 items-center justify-center rounded-l-[2px] rounded-r-[6px] border border-dashed border-rule bg-paper/60 font-serif text-xs italic text-ink-faint"
+                    >
+                      —
+                    </div>
                   )}
-                  <div className="min-w-0 flex-1">
-                    <Badge variant="ink">Público</Badge>
-                    <h3 className="mt-3 font-serif text-xl font-normal leading-snug transition-colors group-hover:text-ink">
-                      {club.name}
-                    </h3>
-                    {club.description && (
-                      <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-ink-soft">
-                        {club.description}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="mt-5 border-t border-rule pt-3">
-                  <Footnote>
+                  <Footnote className="min-w-0 flex-1">
                     {currentBook ? (
                       <>
                         lendo{" "}
@@ -111,8 +142,10 @@ async function FeaturedClubs() {
                         </em>{" "}
                         ·{" "}
                       </>
-                    ) : null}
-                    {club.memberCount}{" "}
+                    ) : (
+                      <>escolhendo próxima leitura · </>
+                    )}
+                    <span className="tabular-nums">{club.memberCount}</span>{" "}
                     {club.memberCount === 1 ? "leitor" : "leitores"}
                   </Footnote>
                 </div>

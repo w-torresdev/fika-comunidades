@@ -283,20 +283,32 @@ async function BookPageContent({ params }: BookPageProps) {
                         className="flex h-full flex-col justify-between transition group-hover:-translate-y-0.5 group-focus-visible:ring-2 group-focus-visible:ring-ink"
                       >
                         <div>
-                          <Badge
-                            variant={
-                              club.privacy === "RESTRICTED" ? "default" : "ink"
-                            }
-                          >
-                            {club.privacy === "RESTRICTED"
-                              ? "Requer aprovação"
-                              : "Público"}
-                          </Badge>
-                          <h3 className="mt-2 font-serif text-lg font-normal leading-snug text-ink-strong transition-colors group-hover:text-ink">
-                            {club.name}
-                          </h3>
+                          <div className="flex items-start gap-3">
+                            <Avatar
+                              src={club.avatarUrl}
+                              alt={club.name}
+                              fallback={club.name}
+                              size="sm"
+                            />
+                            <div className="min-w-0 flex-1">
+                              <Badge
+                                variant={
+                                  club.privacy === "RESTRICTED"
+                                    ? "default"
+                                    : "ink"
+                                }
+                              >
+                                {club.privacy === "RESTRICTED"
+                                  ? "Requer aprovação"
+                                  : "Público"}
+                              </Badge>
+                              <h3 className="mt-1.5 font-serif text-lg font-normal leading-snug text-ink-strong transition-colors group-hover:text-ink">
+                                {club.name}
+                              </h3>
+                            </div>
+                          </div>
                           {club.description && (
-                            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-soft">
+                            <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-ink-soft">
                               {club.description}
                             </p>
                           )}
