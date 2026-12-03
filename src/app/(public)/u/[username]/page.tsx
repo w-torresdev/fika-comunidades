@@ -1,0 +1,176 @@
+import { Suspense } from 'react';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import Link from 'next/link';
+import { db } from '@/lib/db';
+import { getCurrentUser } from '@/lib/session';
+
+type Props = {
+  params: Promise<{ username: string }>;
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { username } = await params;
+  const user = await db.user.findUnique({
+    where: { username },
+    select: { name: true, username: true, bio: true },
+  });
+
+  if (!user) {
+    return { title: 'Leitor não encontrado | Fika' };
+  }
+
+  return {
+    title: `${user.name ?? user.username} (@${user.username}) | Fika`,
+    description: user.bio ?? `Perfil de leitura de @${user.username} no Fika.`,
+  };
+}
+
+async function ProfileContent({ params }: Props) {
+  const { username } = await params;
+  const currentUser = await getCurrentUser();
+
+  const profile = await db.user.findUnique({
+    where: { username },
+    select: {
+      id: true,
+      name: true,
+      username: true,
+      bio: true,
+      image: true,
+      isPublicShelf: true,
+      createdAt: true,
+      _count: {
+        select: {
+          memberships: { where: { status: 'ACTIVE' } },
+          reviews: true,
+          userBooks: { where: { status: 'COMPLETED' } },
+        },
+      },
+      userBooks: {
+        take: 6,
+        orderBy: { progressUpdatedAt: 'desc' },
+        select: {
+          id: true,
+          status: true,
+          currentPage: true,
+          book: {
+            select: {
+              slug: true,
+              title: true,
+              authors: true,
+              pageCount: true,
+            },
+          },
+        },
+      },
+    },
+  });
+
+  if (!profile) {
+    notFound();
+  }
+
+  const isOwner = currentUser?.id === profile.id;
+  const canViewShelf = profile.isPublicShelf || isOwner;
+
+  return (
+    <main className="mx-auto max-w-4xl px-4 py-10">
+      <section className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+          <div className="flex items-start gap-4">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-stone-200 text-xl font-semibold text-stone-700">
+              {(profile.name ?? profile.username ?? 'F')[0]?.toUpperCase()}
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold text-stone-900">
+                {profile.name ?? `@${profile.username}`}
+              </h1>
+              <p className="text-sm text-stone-500">@{profile.username}</p>
+              {profile.bio && (
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-stone-700">
+                  {profile.bio}
+                </p>
+              )}
+            </div>
+          </div>
+
+          {isOwner && (
+            <Link
+              href="/configuracoes"
+              className="inline-flex shrink-0 items-center justify-center rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition hover:bg-stone-50"
+            >
+              Editar perfil
+            </Link>
+          )}
+        </div>
+
+        <div className="mt-6 grid grid-cols-3 gap-4 border-t border-stone-100 pt-6 text-center">
+          <div>
+            <p className="text-xl font-bold text-stone-900">{profile._count.memberships}</p>
+            <p className="text-xs text-stone-500">Clubes</p>
+          </div>
+          <div>
+            <p className="text-xl font-bold text-stone-900">{profile._count.userBooks}</p>
+            <p className="text-xs text-stone-500">Livros lidos</p>
+          </div>
+          <div>
+            <p className="text-xl font-bold text-stone-900">{profile._count.reviews}</p>
+            <p className="text-xs text-stone-500">Resenhas</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-8 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-semibold text-stone-900">Estante de leitura</h2>
+          {!profile.isPublicShelf && (
+            <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs text-stone-600">
+              Privada
+            </span>
+          )}
+        </div>
+
+        {!canViewShelf ? (
+          <p className="mt-4 text-sm text-stone-500">
+            Este leitor optou por manter a estante privada.
+          </p>
+        ) : profile.userBooks.length === 0 ? (
+          <p className="mt-4 text-sm text-stone-500">
+            Nenhum livro registrado na estante ainda.
+          </p>
+        ) : (
+          <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+            {profile.userBooks.map((item) => (
+              <li
+                key={item.id}
+                className="rounded-xl border border-stone-200 p-4 transition hover:border-stone-300"
+              >
+                <p className="font-medium text-stone-900">{item.book.title}</p>
+                <p className="text-xs text-stone-500">{item.book.authors.join(', ')}</p>
+                <div className="mt-2 flex items-center justify-between text-xs text-stone-600">
+                  <span>{item.status}</span>
+                  {item.book.pageCount ? (
+                    <span>
+                      p. {item.currentPage} / {item.book.pageCount}
+                    </span>
+                  ) : (
+                    <span>p. {item.currentPage}</span>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </main>
+  );
+}
+
+export default function PublicProfilePage({ params }: Props) {
+  return (
+    <Suspense fallback={<div className="mx-auto max-w-4xl px-4 py-10">Carregando perfil...</div>}>
+      <ProfileContent params={params} />
+    </Suspense>
+  );
+}
