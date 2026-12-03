@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Compass, LogOut, Settings } from "lucide-react";
+import { Compass, LogOut, Plus, Settings } from "lucide-react";
 import { getCurrentUser } from "@/lib/session";
 import { logoutAction } from "@/app/(auth)/actions";
 import { BrandMark } from "@/components/ui/BrandMark";
@@ -20,6 +20,14 @@ async function NavbarUserSection() {
 
   return (
     <div className="flex items-center gap-2">
+      <Link
+        href="/novo-clube"
+        className="hidden items-center gap-1 rounded-[3px] border border-rule bg-paper-raised px-2.5 py-1 text-xs font-medium text-ink-strong transition-colors hover:border-ink/50 hover:bg-paper-shade sm:inline-flex"
+      >
+        <Plus className="h-3.5 w-3.5 text-ink" aria-hidden="true" />
+        <span>Novo clube</span>
+      </Link>
+
       <Link
         href={profileHref}
         className="flex items-center gap-2 rounded-full border border-rule bg-paper-raised py-1 pl-1 pr-3 text-sm font-medium text-ink-strong transition hover:border-ink/40 hover:bg-paper-shade/50"

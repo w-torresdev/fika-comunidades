@@ -29,7 +29,7 @@ export function MarginNote({
         <svg
           viewBox="0 0 60 34"
           fill="none"
-          className={`mt-1 h-7 w-14 ${arrow === "down-left" ? "-scale-x-100 self-start" : "self-start"}`}
+          className={`mt-1 h-7 w-14 ${arrow === "down-left" ? "-scale-x-100 self-end" : "self-start"}`}
         >
           <path
             d="M4 3c2 16 14 26 46 27"

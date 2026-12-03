@@ -87,12 +87,12 @@ flowchart LR
 **Dependências:** Sprint 2.
 
 #### Tarefas Técnicas Atômicas
-- [ ] Implementar `src/modules/clubs/club.policy.ts` centralizando 100% da matriz RBAC e privacidade (`canViewClub`, `canPost`, `canModerate`, `canManageSettings`).
-- [ ] Implementar Server Actions em `src/modules/clubs/club.actions.ts`: criar clube (`/novo-clube`), editar configurações/privacidade (gravando `ClubSlugRedirect` ao mudar slug), entrar em clube `PUBLIC`, solicitar entrada em `RESTRICTED`, aprovar/rejeitar/banir em `/c/[slug]/membros`, alterar cargos.
-- [ ] Implementar fluxo de convites (`createInviteLinkAction`, `revokeInviteAction`, `acceptInviteAction`) e rota `/c/[slug]/convite/[token]` para clubes `PRIVATE`.
-- [ ] Implementar estante do clube (`setClubBookAction`, `/c/[slug]/estante`): livro `CURRENT`, lista `WISHLIST` e histórico `COMPLETED`.
-- [ ] Construir layout `/c/[slug]/layout.tsx` (header, tabs, guarda `PRIVATE -> notFound()`, redirecionamento 301 via `ClubSlugRedirect`).
-- [ ] Conectar a seção "Clubes lendo este livro" em `/livro/[slug]` filtrando estritamente `privacy IN ('PUBLIC', 'RESTRICTED')`.
+- [x] Implementar `src/modules/clubs/club.policy.ts` centralizando 100% da matriz RBAC e privacidade (`canViewClub`, `canPost`, `canModerate`, `canManageSettings`).
+- [x] Implementar Server Actions em `src/modules/clubs/club.actions.ts`: criar clube (`/novo-clube`), editar configurações/privacidade (gravando `ClubSlugRedirect` ao mudar slug), entrar em clube `PUBLIC`, solicitar entrada em `RESTRICTED`, aprovar/rejeitar/banir em `/c/[slug]/membros`, alterar cargos.
+- [x] Implementar fluxo de convites (`createInviteLinkAction`, `revokeInviteAction`, `acceptInviteAction`) e rota `/c/[slug]/convite/[token]` para clubes `PRIVATE`.
+- [x] Implementar estante do clube (`setClubBookAction`, `/c/[slug]/estante`): livro `CURRENT`, lista `WISHLIST` e histórico `COMPLETED`.
+- [x] Construir layout `/c/[slug]/layout.tsx` (header, tabs, guarda `PRIVATE -> notFound()`, redirecionamento 301 via `ClubSlugRedirect`).
+- [x] Conectar a seção "Clubes lendo este livro" em `/livro/[slug]` filtrando estritamente `privacy IN ('PUBLIC', 'RESTRICTED')`.
 
 #### Critérios de Aceite
 - Requisição deslogada ou de não-membro para `/c/[slug-privado]`, `/c/[slug-privado]/estante` ou `/c/[slug-privado]/membros` retorna HTTP `404` e header/meta `noindex, nofollow`.
