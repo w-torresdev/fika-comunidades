@@ -10,7 +10,7 @@ export function Footer() {
           A rede social para quem ama clubes do livro.
         </p>
         <div className="flex items-center gap-4">
-          <Link href="/explorar" className="hover:text-stone-900">
+          <Link href="/explorar" prefetch={false} className="hover:text-stone-900">
             Explorar clubes
           </Link>
           <AuthModalTrigger initialTab="login" className="hover:text-stone-900">

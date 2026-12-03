@@ -1,6 +1,7 @@
 'use client';
 
 import { useActionState, useState, type ChangeEvent } from 'react';
+import Image from 'next/image';
 import { Upload } from 'lucide-react';
 import { updateProfileSettings, logoutAction, type AuthActionState } from '@/app/(auth)/actions';
 
@@ -98,9 +99,11 @@ export function SettingsForm({
           </label>
           <div className="mt-2 flex items-center gap-4">
             {imageUrl ? (
-              <img
+              <Image
                 src={imageUrl}
                 alt="Prévia do avatar"
+                width={56}
+                height={56}
                 className="h-14 w-14 shrink-0 rounded-full border border-stone-200 object-cover"
               />
             ) : (
