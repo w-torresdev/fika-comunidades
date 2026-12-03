@@ -1,0 +1,49 @@
+import { readingProgress } from "@/lib/reading";
+
+export interface ReadingProgressProps {
+  current: number;
+  total: number | null;
+  className?: string;
+  label?: string;
+}
+
+/** Linha de progresso com fitilho marcador na página atual. */
+export function ReadingProgress({
+  current,
+  total,
+  className = "",
+  label = "Progresso de leitura",
+}: ReadingProgressProps) {
+  const p = readingProgress(current, total);
+
+  if (p.total === null) {
+    return (
+      <p className={`text-xs tabular-nums text-ink-faint ${className}`}>
+        p. {p.current}
+      </p>
+    );
+  }
+
+  return (
+    <div className={`flex items-center gap-3 text-[11px] tabular-nums text-ink-faint ${className}`}>
+      <span>p. {p.current}</span>
+      <div
+        role="progressbar"
+        aria-label={label}
+        aria-valuemin={0}
+        aria-valuemax={p.total}
+        aria-valuenow={p.current}
+        aria-valuetext={`Página ${p.current} de ${p.total} (${p.percent}%)`}
+        className="relative h-[2px] flex-1 bg-rule"
+      >
+        <div className="absolute inset-y-0 left-0 bg-ink" style={{ width: `${p.percent}%` }} />
+        <span
+          aria-hidden="true"
+          className="absolute -top-[9px] h-[18px] w-2 -translate-x-1/2 bg-margin [clip-path:polygon(0_0,100%_0,100%_100%,50%_75%,0_100%)]"
+          style={{ left: `${p.percent}%` }}
+        />
+      </div>
+      <span>p. {p.total}</span>
+    </div>
+  );
+}
