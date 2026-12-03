@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Coffee, X } from 'lucide-react';
+import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton';
 import {
   loginWithCredentials,
   registerUser,
@@ -34,6 +35,25 @@ export function AuthModal({
       setTab(initialTab);
     }
   }, [isOpen, initialTab]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, onClose]);
   const [loginState, loginAction, isLoginPending] = useActionState(
     loginWithCredentials,
     initialState,
@@ -88,6 +108,15 @@ export function AuthModal({
           >
             Criar conta
           </button>
+        </div>
+
+        <div className="mt-4">
+          <GoogleSignInButton />
+          <div className="my-4 flex items-center gap-3 text-xs text-stone-400">
+            <span className="h-px flex-1 bg-stone-200" />
+            <span>ou</span>
+            <span className="h-px flex-1 bg-stone-200" />
+          </div>
         </div>
 
         {tab === 'login' ? (
