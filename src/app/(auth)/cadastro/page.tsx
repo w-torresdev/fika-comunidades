@@ -39,7 +39,7 @@ export default function CadastroPage() {
               type="text"
               required
               minLength={2}
-              className="mt-1 w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-amber-800 focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-800 focus:outline-none"
               placeholder="Seu nome"
             />
           </div>
@@ -54,7 +54,7 @@ export default function CadastroPage() {
               type="email"
               required
               autoComplete="email"
-              className="mt-1 w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-amber-800 focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-800 focus:outline-none"
               placeholder="voce@exemplo.com"
             />
           </div>
@@ -70,7 +70,7 @@ export default function CadastroPage() {
               required
               minLength={8}
               autoComplete="new-password"
-              className="mt-1 w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-amber-800 focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-800 focus:outline-none"
             />
           </div>
 

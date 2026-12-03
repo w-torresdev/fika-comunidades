@@ -39,7 +39,7 @@ export default function EntrarPage() {
               type="email"
               required
               autoComplete="email"
-              className="mt-1 w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-amber-800 focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-800 focus:outline-none"
               placeholder="voce@exemplo.com"
             />
           </div>
@@ -54,7 +54,7 @@ export default function EntrarPage() {
               type="password"
               required
               autoComplete="current-password"
-              className="mt-1 w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-amber-800 focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-800 focus:outline-none"
             />
           </div>
 

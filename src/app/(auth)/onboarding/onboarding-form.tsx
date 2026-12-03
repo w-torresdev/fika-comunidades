@@ -30,7 +30,7 @@ export function OnboardingForm() {
             minLength={3}
             maxLength={24}
             pattern="[a-z0-9_]+"
-            className="ml-1 w-full text-sm focus:outline-none"
+            className="ml-1 w-full bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none"
             placeholder="alice_leitora"
           />
         </div>
