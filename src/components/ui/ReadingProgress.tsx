@@ -25,6 +25,9 @@ export function ReadingProgress({
     );
   }
 
+  const exactPercent =
+    p.total > 0 ? Math.min(100, Math.max(0, (p.current / p.total) * 100)) : 0;
+
   return (
     <div
       className={cn(
@@ -44,12 +47,12 @@ export function ReadingProgress({
       >
         <div
           className="absolute inset-y-0 left-0 bg-ink"
-          style={{ width: `${p.percent}%` }}
+          style={{ width: `${exactPercent}%` }}
         />
         <span
           aria-hidden="true"
           className="absolute -top-[9px] h-[18px] w-2 -translate-x-1/2 bg-margin [clip-path:polygon(0_0,100%_0,100%_100%,50%_75%,0_100%)]"
-          style={{ left: `${p.percent}%` }}
+          style={{ left: `${exactPercent}%` }}
         />
       </div>
       <span>p. {p.total}</span>

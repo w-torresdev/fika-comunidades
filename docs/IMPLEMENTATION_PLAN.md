@@ -66,13 +66,13 @@ flowchart LR
 **Dependências:** Sprint 1.
 
 #### Tarefas Técnicas Atômicas
-- [ ] Implementar adapters `src/modules/books/providers/google-books.adapter.ts` (timeout 3s) e `open-library.adapter.ts` (fallback automático).
-- [ ] Implementar `src/modules/books/book.normalizer.ts` (extração de `isbn13`/`isbn10`, normalização de capa HTTPS, geração de slug canônico único).
-- [ ] Implementar `src/modules/books/book.service.ts` com busca híbrida (DB local primeiro + API externa) e `ensureBookInCatalog()` (upsert deduplicado por `isbn13 -> googleBooksId -> openLibraryKey`).
-- [ ] Criar `GET /api/books/search` com validação Zod, cache de curta duração e rate limit + componente cliente `BookSearchCombobox`.
-- [ ] Implementar Server Actions `upsertUserBookAction` e `updateReadingProgressAction` (status, `currentPage`, `currentChapter`).
-- [ ] Construir página `/livro/[slug]` (RSC): capa otimizada, ficha técnica, sinopse, controle de estante/progresso do leitor (via `<Suspense>`), seção de clubes lendo e espaço para resenhas.
-- [ ] Exibir estante pessoal e livro(s) atual(is) com barra de progresso em `/u/[username]`.
+- [x] Implementar adapters `src/modules/books/providers/google-books.adapter.ts` (timeout 3s) e `open-library.adapter.ts` (fallback automático).
+- [x] Implementar `src/modules/books/book.normalizer.ts` (extração de `isbn13`/`isbn10`, normalização de capa HTTPS, geração de slug canônico único).
+- [x] Implementar `src/modules/books/book.service.ts` com busca híbrida (DB local primeiro + API externa) e `ensureBookInCatalog()` (upsert deduplicado por `isbn13 -> googleBooksId -> openLibraryKey`).
+- [x] Criar `GET /api/books/search` com validação Zod, cache de curta duração e rate limit + componente cliente `BookSearchCombobox`.
+- [x] Implementar Server Actions `upsertUserBookAction` e `updateReadingProgressAction` (status, `currentPage`, `currentChapter`).
+- [x] Construir página `/livro/[slug]` (RSC): capa otimizada, ficha técnica, sinopse, controle de estante/progresso do leitor (via `<Suspense>`), seção de clubes lendo e espaço para resenhas.
+- [x] Exibir estante pessoal e livro(s) atual(is) com barra de progresso em `/u/[username]`.
 
 #### Critérios de Aceite
 - Buscar um livro já salvo no banco não dispara requisição às APIs externas.

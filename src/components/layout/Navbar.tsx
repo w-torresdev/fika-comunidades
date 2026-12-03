@@ -5,6 +5,7 @@ import { Compass, LogOut, Settings } from "lucide-react";
 import { getCurrentUser } from "@/lib/session";
 import { logoutAction } from "@/app/(auth)/actions";
 import { BrandMark } from "@/components/ui/BrandMark";
+import { BookSearchCombobox } from "@/components/books/BookSearchCombobox";
 import { NavbarAuthButtons } from "./NavbarAuthButtons";
 
 async function NavbarUserSection() {
@@ -65,17 +66,25 @@ async function NavbarUserSection() {
 export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-rule bg-paper/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           href="/"
-          className="text-ink-strong transition-opacity hover:opacity-85"
+          className="shrink-0 text-ink-strong transition-opacity hover:opacity-85"
         >
           <BrandMark size="md" />
         </Link>
 
+        <div className="hidden flex-1 justify-center md:flex">
+          <BookSearchCombobox
+            compact
+            placeholder="Buscar livro por título, autor ou ISBN..."
+            className="max-w-sm"
+          />
+        </div>
+
         <nav
           aria-label="Navegação principal"
-          className="flex items-center gap-3 sm:gap-5 text-sm font-medium text-ink-soft"
+          className="flex shrink-0 items-center gap-3 text-sm font-medium text-ink-soft sm:gap-5"
         >
           <Link
             href="/explorar"

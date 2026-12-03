@@ -7,6 +7,7 @@ import { ArrowRight, Users } from "lucide-react";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/session";
 import { EditProfileDrawer } from "@/components/profile/EditProfileDrawer";
+import { BookSearchCombobox } from "@/components/books/BookSearchCombobox";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge, type BadgeProps } from "@/components/ui/Badge";
 import { BookCover } from "@/components/ui/BookCover";
@@ -91,12 +92,14 @@ async function ProfileContent({ params }: Props) {
           },
         },
         userBooks: {
-          take: 12,
+          take: 24,
           orderBy: { progressUpdatedAt: "desc" },
           select: {
             id: true,
             status: true,
             currentPage: true,
+            currentChapter: true,
+            totalPagesOverride: true,
             book: {
               select: {
                 slug: true,
@@ -126,9 +129,7 @@ async function ProfileContent({ params }: Props) {
   const readingNow = canViewShelf
     ? profile.userBooks.find((item) => item.status === "READING")
     : undefined;
-  const shelfBooks = readingNow
-    ? profile.userBooks.filter((item) => item.id !== readingNow.id)
-    : profile.userBooks;
+  const shelfBooks = canViewShelf ? profile.userBooks : [];
 
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
@@ -204,40 +205,58 @@ async function ProfileContent({ params }: Props) {
           {/* Coluna Lateral: Lendo Agora + Clubes */}
           <aside className="space-y-8 lg:col-span-4">
             {readingNow && (
-              <PageCard as="section" dogEar stack className="relative">
-                <MarginNote
-                  arrow="down-left"
-                  className="absolute -top-9 right-4"
+              <Link
+                href={`/livro/${readingNow.book.slug}`}
+                className="group block focus-visible:outline-none"
+              >
+                <PageCard
+                  as="section"
+                  dogEar
+                  stack
+                  className="relative transition group-hover:-translate-y-0.5 group-focus-visible:ring-2 group-focus-visible:ring-ink"
                 >
-                  marcador aqui
-                </MarginNote>
-                <ChapterLabel className="text-ink">Lendo agora</ChapterLabel>
-                <div className="mt-4 flex flex-col items-start gap-4">
-                  <BookCover
-                    title={readingNow.book.title}
-                    coverUrl={readingNow.book.coverUrl}
-                    author={readingNow.book.authors[0]}
-                    size="lg"
-                    priority
-                  />
-                  <div className="w-full min-w-0">
-                    <h2 className="font-serif text-xl font-normal leading-snug text-ink-strong">
-                      {readingNow.book.title}
-                    </h2>
-                    {readingNow.book.authors.length > 0 && (
-                      <p className="mt-1 text-sm text-ink-soft">
-                        {readingNow.book.authors.join(", ")}
-                      </p>
-                    )}
-
-                    <ReadingProgress
-                      current={readingNow.currentPage}
-                      total={readingNow.book.pageCount}
-                      className="mt-5"
+                  <MarginNote
+                    arrow="down-left"
+                    className="absolute -top-9 right-4"
+                  >
+                    marcador aqui
+                  </MarginNote>
+                  <ChapterLabel className="text-ink">Lendo agora</ChapterLabel>
+                  <div className="mt-4 flex flex-col items-start gap-4">
+                    <BookCover
+                      title={readingNow.book.title}
+                      coverUrl={readingNow.book.coverUrl}
+                      author={readingNow.book.authors[0]}
+                      size="lg"
+                      priority
                     />
+                    <div className="w-full min-w-0">
+                      <h2 className="font-serif text-xl font-normal leading-snug text-ink-strong transition-colors group-hover:text-ink">
+                        {readingNow.book.title}
+                      </h2>
+                      {readingNow.book.authors.length > 0 && (
+                        <p className="mt-1 text-sm text-ink-soft">
+                          {readingNow.book.authors.join(", ")}
+                        </p>
+                      )}
+                      {readingNow.currentChapter != null && (
+                        <p className="mt-1 font-serif text-xs italic text-ink-faint">
+                          Capítulo {readingNow.currentChapter}
+                        </p>
+                      )}
+
+                      <ReadingProgress
+                        current={readingNow.currentPage}
+                        total={
+                          readingNow.totalPagesOverride ??
+                          readingNow.book.pageCount
+                        }
+                        className="mt-5"
+                      />
+                    </div>
                   </div>
-                </div>
-              </PageCard>
+                </PageCard>
+              </Link>
             )}
 
             <section>
@@ -302,6 +321,12 @@ async function ProfileContent({ params }: Props) {
               )}
             </div>
 
+            {isOwner && (
+              <div className="mt-4">
+                <BookSearchCombobox placeholder="Buscar livro por título, autor ou ISBN para adicionar à estante..." />
+              </div>
+            )}
+
             {!canViewShelf ? (
               <PageCard
                 className="mt-6 bg-paper-shade text-center"
@@ -335,40 +360,48 @@ async function ProfileContent({ params }: Props) {
                   };
 
                   return (
-                    <PageCard
+                    <Link
                       key={item.id}
-                      padding="sm"
-                      stack
-                      className="flex gap-4"
+                      href={`/livro/${item.book.slug}`}
+                      className="group block focus-visible:outline-none"
                     >
-                      <BookCover
-                        title={item.book.title}
-                        coverUrl={item.book.coverUrl}
-                        author={item.book.authors[0]}
-                        size="sm"
-                      />
-                      <div className="flex min-w-0 flex-1 flex-col justify-between">
-                        <div>
-                          <Badge variant={badge.variant}>{badge.label}</Badge>
-                          <h3 className="mt-2 line-clamp-2 font-serif text-base font-normal leading-snug text-ink-strong">
-                            {item.book.title}
-                          </h3>
-                          {item.book.authors.length > 0 && (
-                            <p className="mt-0.5 truncate text-xs text-ink-soft">
-                              {item.book.authors[0]}
-                            </p>
+                      <PageCard
+                        padding="sm"
+                        dogEar
+                        stack
+                        className="flex h-full gap-4 transition group-hover:-translate-y-0.5 group-focus-visible:ring-2 group-focus-visible:ring-ink"
+                      >
+                        <BookCover
+                          title={item.book.title}
+                          coverUrl={item.book.coverUrl}
+                          author={item.book.authors[0]}
+                          size="sm"
+                        />
+                        <div className="flex min-w-0 flex-1 flex-col justify-between">
+                          <div>
+                            <Badge variant={badge.variant}>{badge.label}</Badge>
+                            <h3 className="mt-2 line-clamp-2 font-serif text-base font-normal leading-snug text-ink-strong transition-colors group-hover:text-ink">
+                              {item.book.title}
+                            </h3>
+                            {item.book.authors.length > 0 && (
+                              <p className="mt-0.5 truncate text-xs text-ink-soft">
+                                {item.book.authors[0]}
+                              </p>
+                            )}
+                          </div>
+
+                          {item.status === "READING" && (
+                            <ReadingProgress
+                              current={item.currentPage}
+                              total={
+                                item.totalPagesOverride ?? item.book.pageCount
+                              }
+                              className="mt-3"
+                            />
                           )}
                         </div>
-
-                        {item.status === "READING" && (
-                          <ReadingProgress
-                            current={item.currentPage}
-                            total={item.book.pageCount}
-                            className="mt-3"
-                          />
-                        )}
-                      </div>
-                    </PageCard>
+                      </PageCard>
+                    </Link>
                   );
                 })}
               </div>
