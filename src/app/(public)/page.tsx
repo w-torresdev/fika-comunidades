@@ -1,17 +1,10 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  BookOpen,
-  Calendar,
-  Coffee,
-  Lock,
-  MessageSquare,
-  ShieldCheck,
-  Sparkles,
-  Users,
-} from "lucide-react";
+import { ArrowRight, Lock } from "lucide-react";
 import { db } from "@/lib/db";
+import { AuthModalTrigger } from "@/components/auth/AuthModalTrigger";
+import { BookCover } from "@/components/ui/BookCover";
+import { Badge } from "@/components/ui/Badge";
 
 async function FeaturedClubs() {
   "use cache";
@@ -30,7 +23,7 @@ async function FeaturedClubs() {
         take: 1,
         select: {
           book: {
-            select: { title: true, authors: true },
+            select: { title: true, authors: true, coverUrl: true },
           },
         },
       },
@@ -42,19 +35,20 @@ async function FeaturedClubs() {
   }
 
   return (
-    <section className="mt-24">
+    <section className="mt-24 border-t border-border-warm pt-14">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-amber-800">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
             Comunidades abertas
-          </span>
-          <h2 className="mt-1 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
-            Clubes lendo agora
+          </p>
+          <h2 className="mt-1.5 font-serif text-3xl font-normal tracking-tight text-foreground sm:text-4xl">
+            Clubes <span className="italic">lendo agora</span>
           </h2>
         </div>
         <Link
           href="/explorar"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-900 transition hover:text-amber-700"
+          prefetch={false}
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-accent"
         >
           Ver todos os clubes
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -68,34 +62,53 @@ async function FeaturedClubs() {
             <Link
               key={club.id}
               href={`/c/${club.slug}`}
-              className="group flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-md"
+              prefetch={false}
+              className="group flex flex-col justify-between rounded-xl border border-border-warm bg-surface p-6 transition hover:-translate-y-0.5 hover:border-accent/40"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-stone-700">
-                    <Users className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
-                    {club.memberCount} {club.memberCount === 1 ? "membro" : "membros"}
-                  </span>
-                  <span className="text-xs font-medium text-emerald-700">Público</span>
-                </div>
-                <h3 className="mt-4 text-lg font-semibold text-stone-900 group-hover:text-amber-900">
-                  {club.name}
-                </h3>
-                {club.description && (
-                  <p className="mt-2 line-clamp-2 text-sm text-stone-600">
-                    {club.description}
-                  </p>
+              <div className="flex gap-4">
+                {currentBook && (
+                  <BookCover
+                    title={currentBook.title}
+                    coverUrl={currentBook.coverUrl}
+                    author={currentBook.authors[0]}
+                    size="sm"
+                  />
                 )}
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <Badge variant="success" mono>
+                      Público
+                    </Badge>
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-ink-faint">
+                      {club.memberCount}{" "}
+                      {club.memberCount === 1 ? "leitor" : "leitores"}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 font-serif text-xl font-normal leading-snug text-foreground transition-colors group-hover:text-accent">
+                    {club.name}
+                  </h3>
+                  {club.description && (
+                    <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-ink-muted">
+                      {club.description}
+                    </p>
+                  )}
+                </div>
               </div>
 
               {currentBook && (
-                <div className="mt-5 border-t border-stone-100 pt-4">
-                  <p className="text-[11px] font-medium uppercase tracking-wider text-stone-400">
-                    Leitura atual
-                  </p>
-                  <p className="mt-0.5 truncate text-sm font-medium text-stone-800">
-                    {currentBook.title}
-                  </p>
+                <div className="mt-5 flex items-center justify-between gap-3 border-t border-border-warm pt-3.5">
+                  <div className="min-w-0">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-ink-faint">
+                      Leitura do mês
+                    </p>
+                    <p className="truncate text-sm font-medium text-foreground">
+                      {currentBook.title}
+                    </p>
+                  </div>
+                  <ArrowRight
+                    className="h-4 w-4 shrink-0 text-ink-faint transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+                    aria-hidden="true"
+                  />
                 </div>
               )}
             </Link>
@@ -106,179 +119,219 @@ async function FeaturedClubs() {
   );
 }
 
+const PILLARS = [
+  {
+    index: "01",
+    title: "Ritmo & Comunidade",
+    description:
+      "Clubes públicos, restritos ou entre amigos, com enquetes de escolha do mês e curadoria coletiva de leituras.",
+  },
+  {
+    index: "02",
+    title: "Encontros (Fikas)",
+    description:
+      "Agenda viva de conversas presenciais em cafés ou salas online, com confirmação de presença e pauta aberta.",
+  },
+  {
+    index: "03",
+    title: "Margens Protegidas",
+    description:
+      "Estante compartilhada onde os comentários acompanham exatamente a página em que você parou — sem spoilers.",
+  },
+];
+
 export default function HomePage() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-20">
-      {/* Hero */}
+      {/* Hero Editorial Assimétrica (7 / 5) */}
       <section className="grid items-center gap-12 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3.5 py-1 text-xs font-medium text-amber-900">
-            <Coffee className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
-            Clubes do livro organizados, sem spoilers
-          </span>
-          <h1 className="mt-5 text-4xl font-bold tracking-tight text-stone-900 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
-            Um café, um bom livro e uma conversa no ritmo certo.
+          <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
+            Rede social de leitura compartilhada
+          </p>
+          <h1 className="mt-4 font-serif text-4xl font-normal tracking-tight text-foreground sm:text-6xl sm:leading-[1.06]">
+            Um bom livro pede companhia — mas cada um lê no seu{" "}
+            <span className="italic">próprio ritmo</span>.
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-stone-600 sm:text-lg">
-            Centralize seu clube do livro com discussões por capítulo, trava
-            inteligente de spoilers vinculada à sua página atual, estante
-            coletiva e agenda de encontros.
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
+            Crie ou participe de clubes de leitura, monte sua estante, acompanhe
+            o progresso dos amigos e converse sobre cada capítulo sem medo de
+            spoilers.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
-            <Link
-              href="/cadastro"
-              className="inline-flex items-center gap-2 rounded-xl bg-amber-800 px-6 py-3 text-sm font-semibold text-stone-50 shadow-sm transition hover:bg-amber-900"
+            <AuthModalTrigger
+              initialTab="register"
+              className="inline-flex items-center gap-2 rounded-xl bg-foreground px-6 py-3 text-sm font-semibold text-surface shadow-sm transition hover:bg-[#2a2623]"
             >
-              Começar gratuitamente
+              Começar a ler
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            </AuthModalTrigger>
             <Link
               href="/explorar"
-              className="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-6 py-3 text-sm font-semibold text-stone-800 transition hover:bg-stone-50"
+              prefetch={false}
+              className="inline-flex items-center gap-2 rounded-xl border border-border-warm bg-surface px-6 py-3 text-sm font-semibold text-foreground transition hover:bg-surface-subtle/60"
             >
               Explorar clubes
             </Link>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-stone-500">
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="h-4 w-4 text-emerald-700" aria-hidden="true" />
-              Trava automática por página
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Users className="h-4 w-4 text-amber-700" aria-hidden="true" />
-              Clubes públicos, restritos ou privados
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <BookOpen className="h-4 w-4 text-stone-700" aria-hidden="true" />
-              Estante pessoal integrada
-            </span>
-          </div>
+          <p className="mt-8 border-t border-border-warm pt-5 font-mono text-[11px] uppercase tracking-wider text-ink-faint">
+            Grátis para leitores · Trava automática de spoilers por página ·
+            Agenda de encontros
+          </p>
         </div>
 
-        {/* Visual preview card: Spoiler Shield */}
+        {/* Artefato Vivo de Clube */}
         <div className="lg:col-span-5">
-          <div className="rounded-3xl border border-stone-200 bg-gradient-to-br from-amber-50/70 via-white to-stone-100/70 p-6 shadow-sm">
-            <div className="flex items-center justify-between border-b border-stone-200/80 pb-4">
+          <div className="rounded-xl border border-border-warm bg-surface p-6">
+            <div className="flex items-start justify-between gap-3 border-b border-border-warm pb-4">
               <div>
-                <p className="text-xs font-medium text-stone-500">Sua leitura atual</p>
-                <p className="text-sm font-semibold text-stone-900">Duna — Frank Herbert</p>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-ink-faint">
+                  Clube em andamento
+                </p>
+                <h2 className="mt-1 font-serif text-xl font-normal text-foreground">
+                  Clube da Esquina Literária
+                </h2>
               </div>
-              <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">
-                Página 142 / 680
-              </span>
+              <Badge variant="accent" mono>
+                QUI · 20H
+              </Badge>
             </div>
 
-            <div className="mt-4 space-y-3">
-              <div className="rounded-xl border border-stone-200 bg-white p-4">
-                <div className="flex items-center justify-between text-xs text-stone-500">
-                  <span className="font-medium text-stone-800">@alice_leitora</span>
-                  <span>Liberado (p. 95)</span>
-                </div>
-                <p className="mt-1.5 text-sm text-stone-700">
-                  A construção política de Arrakis logo nos primeiros capítulos já prende demais.
+            <div className="mt-5 flex items-center gap-4">
+              <BookCover
+                title="Grande Sertão: Veredas"
+                author="João Guimarães Rosa"
+                coverUrl="https://covers.openlibrary.org/b/isbn/9788520923252-M.jpg"
+                size="sm"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="font-serif text-base font-medium text-foreground">
+                  Grande Sertão: Veredas
                 </p>
+                <p className="text-xs text-ink-muted">João Guimarães Rosa</p>
+                <div className="mt-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-ink-faint">
+                  <span>Progresso coletivo</span>
+                  <span>MÉDIA PÁG. 420 / 680 · 62%</span>
+                </div>
+                <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-surface-subtle">
+                  <div className="h-full w-[62%] rounded-full bg-accent" />
+                </div>
               </div>
+            </div>
 
-              <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-stone-800">@bruno_pag</span>
-                  <span className="inline-flex items-center gap-1 font-medium text-amber-900">
-                    <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                    Spoiler até p. 210
+            <div className="mt-6 space-y-3 border-t border-border-warm pt-4">
+              <div className="rounded-lg bg-surface-subtle/60 p-3.5">
+                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-ink-faint">
+                  <span className="font-semibold text-foreground">
+                    @alice_leitora
                   </span>
+                  <span>ATÉ PÁG. 95</span>
                 </div>
-                <p className="mt-2 text-xs text-stone-600">
-                  Conteúdo oculto automaticamente porque você ainda está na página 142.
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                  &ldquo;A travessia pelo Liso do Sussuarão muda completamente o
+                  ritmo da narrativa.&rdquo;
                 </p>
+              </div>
+
+              <div className="relative overflow-hidden rounded-lg border border-border-warm bg-background/70 p-3.5">
+                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-ink-faint">
+                  <span className="font-semibold text-foreground">
+                    @bruno_pag
+                  </span>
+                  <span className="text-accent">ATÉ PÁG. 210</span>
+                </div>
+                <p
+                  aria-hidden="true"
+                  className="mt-1.5 select-none text-sm leading-relaxed text-ink-muted blur-[4px]"
+                >
+                  Quando Diadorim revela o segredo perto do rio, tudo o que
+                  Riobaldo sentia ganha outro sentido.
+                </p>
+                <div className="mt-2.5 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-accent">
+                  <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
+                  <span>Spoiler protegido · Destrava na pág. 210</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Como funciona */}
-      <section className="mt-24">
-        <div className="max-w-2xl">
-          <span className="text-xs font-semibold uppercase tracking-wider text-amber-800">
-            Como funciona
-          </span>
-          <h2 className="mt-1 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
-            Feito para quem lê no próprio tempo
-          </h2>
-        </div>
-
-        <div className="mt-8 grid gap-6 sm:grid-cols-3">
-          <div className="rounded-2xl border border-stone-200 bg-white p-6">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-amber-900">
-              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+      {/* Índice Editorial Numerado (01 - 03) */}
+      <section className="mt-24 border-y border-border-warm">
+        <div className="grid divide-y divide-border-warm md:grid-cols-3 md:divide-x md:divide-y-0">
+          {PILLARS.map((pillar) => (
+            <div
+              key={pillar.index}
+              className="py-8 md:px-8 md:first:pl-0 md:last:pr-0"
+            >
+              <span className="font-mono text-xs uppercase tracking-wider text-accent">
+                {pillar.index} /
+              </span>
+              <h2 className="mt-2 font-serif text-2xl font-normal text-foreground">
+                {pillar.title}
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
+                {pillar.description}
+              </p>
             </div>
-            <h3 className="mt-4 font-semibold text-stone-900">
-              Zero spoilers acidentais
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-stone-600">
-              Marque sua página atual e o servidor oculta automaticamente
-              discussões de capítulos à frente até você alcançá-los.
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-stone-200 bg-white p-6">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-amber-900">
-              <MessageSquare className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <h3 className="mt-4 font-semibold text-stone-900">
-              Debates organizados
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-stone-600">
-              Clubes públicos, restritos ou privados com tópicos por livro,
-              comentários aninhados e moderação dedicada.
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-stone-200 bg-white p-6">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-amber-900">
-              <Calendar className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <h3 className="mt-4 font-semibold text-stone-900">
-              Estante, resenhas e encontros
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-stone-600">
-              Acompanhe seu histórico de leitura no perfil público, escreva
-              resenhas e confirme presença nos encontros do clube.
-            </p>
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* Clubes em destaque (dados reais do PostgreSQL) */}
-      <Suspense fallback={null}>
+      {/* Vitrine de Clubes */}
+      <Suspense
+        fallback={
+          <section className="mt-24 border-t border-border-warm pt-14">
+            <div className="h-8 w-56 animate-pulse rounded bg-surface-subtle" />
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {[0, 1, 2].map((item) => (
+                <div
+                  key={item}
+                  className="h-48 animate-pulse rounded-xl border border-border-warm bg-surface"
+                />
+              ))}
+            </div>
+          </section>
+        }
+      >
         <FeaturedClubs />
       </Suspense>
 
-      {/* CTA Final */}
-      <section className="mt-24 rounded-3xl border border-stone-200 bg-stone-900 px-6 py-12 text-center text-stone-50 sm:px-12">
-        <Sparkles className="mx-auto h-6 w-6 text-amber-400" aria-hidden="true" />
-        <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
-          Pronto para abrir o próximo capítulo?
-        </h2>
-        <p className="mx-auto mt-3 max-w-xl text-sm text-stone-300 sm:text-base">
-          Crie sua conta gratuita, monte sua estante e participe de clubes de
-          leitura sem medo de spoilers.
-        </p>
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
-          <Link
-            href="/cadastro"
-            className="rounded-xl bg-amber-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-amber-500"
-          >
-            Criar minha conta
-          </Link>
-          <Link
-            href="/entrar"
-            className="rounded-xl border border-stone-700 px-6 py-3 text-sm font-semibold text-stone-200 transition hover:bg-stone-800"
-          >
-            Já tenho conta
-          </Link>
+      {/* Convite Final Editorial */}
+      <section className="mt-24 rounded-xl border border-border-warm bg-surface-subtle/60 p-8 sm:p-12">
+        <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+          <div className="max-w-xl">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
+              Ex-Libris Fika
+            </p>
+            <h2 className="mt-2 font-serif text-3xl font-normal tracking-tight text-foreground sm:text-4xl">
+              Pronto para abrir o{" "}
+              <span className="italic">próximo capítulo</span>?
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+              Monte sua estante em segundos, convide amigos para um clube ou
+              descubra leituras acontecendo agora.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <AuthModalTrigger
+              initialTab="register"
+              className="inline-flex items-center gap-2 rounded-xl bg-foreground px-6 py-3 text-sm font-semibold text-surface transition hover:bg-[#2a2623]"
+            >
+              Criar conta grátis
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </AuthModalTrigger>
+            <Link
+              href="/explorar"
+              prefetch={false}
+              className="inline-flex items-center gap-2 rounded-xl border border-border-warm bg-surface px-6 py-3 text-sm font-semibold text-foreground transition hover:bg-surface-subtle"
+            >
+              Explorar clubes
+            </Link>
+          </div>
         </div>
       </section>
     </main>

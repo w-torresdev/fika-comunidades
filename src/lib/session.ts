@@ -1,9 +1,10 @@
-import { cache } from 'react';
 import { redirect } from 'next/navigation';
 import { auth } from '@/lib/auth';
 import { db } from '@/lib/db';
 
-export const getCurrentUser = cache(async () => {
+export async function getCurrentUser() {
+  'use cache: private';
+
   const session = await auth();
   if (!session?.user?.id) return null;
 
@@ -21,7 +22,7 @@ export const getCurrentUser = cache(async () => {
       createdAt: true,
     },
   });
-});
+}
 
 export async function requireAuth(options?: { requireUsername?: boolean }) {
   const user = await getCurrentUser();

@@ -1,13 +1,14 @@
 'use server';
 
 import { redirect } from 'next/navigation';
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import * as argon2 from 'argon2';
 import { z } from 'zod';
 import { AuthError } from 'next-auth';
 import { db } from '@/lib/db';
 import { signIn, signOut } from '@/lib/auth';
 import { getCurrentUser } from '@/lib/session';
+import { CACHE_TAGS } from '@/lib/cache-tags';
 
 export type AuthActionState = {
   error?: string;
@@ -20,13 +21,45 @@ const registerSchema = z.object({
   password: z.string().min(8, 'Senha deve ter pelo menos 8 caracteres').max(128),
 });
 
+const RESERVED_USERNAMES = new Set([
+  'admin',
+  'administrator',
+  'api',
+  'explorar',
+  'novo-clube',
+  'novo_clube',
+  'entrar',
+  'cadastro',
+  'onboarding',
+  'configuracoes',
+  'meus-clubes',
+  'meus_clubes',
+  'livro',
+  'livros',
+  'clube',
+  'clubes',
+  'u',
+  'c',
+  'fika',
+  'suporte',
+  'ajuda',
+  'sobre',
+  'termos',
+  'privacidade',
+  'root',
+  'system',
+]);
+
 const usernameSchema = z
   .string()
   .trim()
   .toLowerCase()
   .min(3, 'Username deve ter pelo menos 3 caracteres')
   .max(24, 'Username deve ter no máximo 24 caracteres')
-  .regex(/^[a-z0-9_]+$/, 'Use apenas letras minúsculas, números e _');
+  .regex(/^[a-z0-9_]+$/, 'Use apenas letras minúsculas, números e _')
+  .refine((val) => !RESERVED_USERNAMES.has(val), {
+    message: 'Este @username é reservado e não pode ser utilizado.',
+  });
 
 export async function loginWithCredentials(
   _prevState: AuthActionState,
@@ -43,7 +76,7 @@ export async function loginWithCredentials(
     await signIn('credentials', {
       email,
       password,
-      redirectTo: '/onboarding',
+      redirect: false,
     });
   } catch (error) {
     if (error instanceof AuthError) {
@@ -52,7 +85,12 @@ export async function loginWithCredentials(
     throw error;
   }
 
-  return {};
+  const user = await db.user.findUnique({
+    where: { email },
+    select: { username: true },
+  });
+
+  redirect(user?.username ? `/u/${user.username}` : '/onboarding');
 }
 
 export async function registerUser(
@@ -128,6 +166,7 @@ export async function completeOnboarding(
     data: { username },
   });
 
+  revalidateTag(CACHE_TAGS.user(username), 'max');
   revalidatePath(`/u/${username}`);
   redirect(`/u/${username}`);
 }
@@ -154,6 +193,27 @@ export async function updateProfileSettings(
     return { error: 'Bio deve ter no máximo 280 caracteres.' };
   }
 
+  if (image) {
+    if (image.length > 500) {
+      return { error: 'URL de imagem muito longa (máximo 500 caracteres).' };
+    }
+    const isLocalUpload = image.startsWith('/uploads/') && !image.includes('..');
+    let isValidHttps = false;
+    if (!isLocalUpload) {
+      try {
+        const parsedUrl = new URL(image);
+        isValidHttps = parsedUrl.protocol === 'https:';
+      } catch {
+        isValidHttps = false;
+      }
+    }
+    if (!isLocalUpload && !isValidHttps) {
+      return {
+        error: 'URL de imagem inválida. Envie uma imagem ou use um link https:// válido.',
+      };
+    }
+  }
+
   await db.user.update({
     where: { id: user.id },
     data: {
@@ -165,11 +225,16 @@ export async function updateProfileSettings(
   });
 
   if (user.username) {
+    revalidateTag(CACHE_TAGS.user(user.username), 'max');
     revalidatePath(`/u/${user.username}`);
   }
   revalidatePath('/configuracoes');
 
   return { success: 'Configurações salvas com sucesso.' };
+}
+
+export async function loginWithGoogle() {
+  await signIn('google', { redirectTo: '/onboarding' });
 }
 
 export async function logoutAction() {

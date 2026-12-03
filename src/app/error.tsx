@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { Button } from "@/components/ui/Button";
 
 export default function Error({
   error,
@@ -14,20 +15,19 @@ export default function Error({
   }, [error]);
 
   return (
-    <main className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center px-4 text-center">
-      <h1 className="text-2xl font-bold text-stone-900">
+    <main className="mx-auto flex min-h-[65vh] max-w-xl flex-col items-center justify-center px-4 text-center">
+      <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
+        INTERRUPÇÃO DE LEITURA
+      </p>
+      <h1 className="mt-3 font-serif text-3xl font-normal tracking-tight text-foreground sm:text-4xl">
         Algo deu errado por aqui
       </h1>
-      <p className="mt-2 text-stone-600">
+      <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-muted sm:text-base">
         Não foi possível carregar esta página no momento.
       </p>
-      <button
-        type="button"
-        onClick={reset}
-        className="mt-6 rounded-md bg-amber-800 px-4 py-2 text-sm font-medium text-stone-50 transition-colors hover:bg-amber-900"
-      >
+      <Button type="button" variant="ink" size="lg" onClick={reset} className="mt-7">
         Tentar novamente
-      </button>
+      </Button>
     </main>
   );
 }

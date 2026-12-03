@@ -85,7 +85,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         token.username = session.username;
       }
 
-      if (token.id && token.username === undefined) {
+      if (token.id && !token.username) {
         const dbUser = await db.user.findUnique({
           where: { id: token.id as string },
           select: { username: true },
