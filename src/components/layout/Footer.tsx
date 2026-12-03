@@ -1,0 +1,22 @@
+import Link from "next/link";
+
+export function Footer() {
+  return (
+    <footer className="border-t border-stone-200 bg-stone-50 py-8 text-sm text-stone-600">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
+        <p>
+          <strong className="font-semibold text-stone-800">Fika</strong> —
+          Comunidades de clubes do livro sem spoilers.
+        </p>
+        <div className="flex items-center gap-4">
+          <Link href="/explorar" className="hover:text-stone-900">
+            Explorar clubes
+          </Link>
+          <Link href="/entrar" className="hover:text-stone-900">
+            Entrar
+          </Link>
+        </div>
+      </div>
+    </footer>
+  );
+}
