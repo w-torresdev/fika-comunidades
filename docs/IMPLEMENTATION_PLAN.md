@@ -47,7 +47,7 @@ flowchart LR
 **Dependências:** Sprint 0.
 
 #### Tarefas Técnicas Atômicas
-- [ ] Provisionar PostgreSQL (Neon ou Supabase) e aplicar `prisma/schema.prisma` com a migration inicial + migration SQL customizada (`pg_trgm` e `CHECK constraints` de `docs/DATABASE_SCHEMA.md`).
+- [ ] Provisionar PostgreSQL dedicado (Docker local em dev / instância PostgreSQL dedicada em produção) e aplicar `prisma/schema.prisma` com a migration inicial + migration SQL customizada (`pg_trgm` e `CHECK constraints` de `docs/DATABASE_SCHEMA.md`).
 - [ ] Criar `src/lib/db.ts` (singleton PrismaClient) e `prisma/seed.ts` (dados fictícios realistas para desenvolvimento: 2 clubes públicos, 1 restrito, 1 privado, 5 livros, posts com/sem spoiler).
 - [ ] Configurar Auth.js v5 (`src/lib/auth.ts` + `src/app/api/auth/[...nextauth]/route.ts`) com `@auth/prisma-adapter`, provedor Google OAuth e login por Email/Senha (hash Argon2id) ou Magic Link.
 - [ ] Criar helpers server-side `getCurrentUser()` e `requireAuth()` + proteção do route group `(app)/layout.tsx`.
@@ -172,7 +172,7 @@ flowchart LR
 - [ ] Implementar `src/app/sitemap.ts` (excluindo estritamente clubes `PRIVATE`) e `src/app/robots.ts`.
 - [ ] Revisar todas as tags de cache (`src/lib/cache-tags.ts`) e validar invalidações (`revalidateTag` / `revalidatePath`) em todas as Server Actions, especialmente na troca de privacidade de clube para `PRIVATE`.
 - [ ] Executar bateria de auditoria: Lighthouse (LCP < 2.5s, CLS < 0.05, SEO >= 95), Google Rich Results Test, verificação de headers HTTP (`X-Robots-Tag`) e testes E2E de segurança.
-- [ ] Configurar deploy de produção (Vercel + Neon/Supabase + Cloudflare R2 + Sentry + backups automáticos).
+- [ ] Configurar deploy de produção (Vercel/VPS + PostgreSQL dedicado + Cloudflare R2 + Sentry + backups automáticos).
 
 #### Critérios de Aceite
 - Todas as rotas públicas atingem **SEO >= 95** e **Performance >= 90** no Lighthouse mobile.
