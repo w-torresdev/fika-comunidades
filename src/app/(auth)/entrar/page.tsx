@@ -4,6 +4,7 @@ import { useActionState } from 'react';
 import Link from 'next/link';
 import { Coffee } from 'lucide-react';
 import { loginWithCredentials, type AuthActionState } from '@/app/(auth)/actions';
+import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton';
 
 const initialState: AuthActionState = {};
 
@@ -18,7 +19,16 @@ export default function EntrarPage() {
           Bom te ver de volta.
         </p>
 
-        <form action={formAction} className="mt-6 space-y-4">
+        <div className="mt-6">
+          <GoogleSignInButton />
+          <div className="my-4 flex items-center gap-3 text-xs text-stone-400">
+            <span className="h-px flex-1 bg-stone-200" />
+            <span>ou</span>
+            <span className="h-px flex-1 bg-stone-200" />
+          </div>
+        </div>
+
+        <form action={formAction} className="space-y-4">
           {state.error && (
             <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
               {state.error}
