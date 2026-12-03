@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 import { db } from '@/lib/db';
 import { getCurrentUser } from '@/lib/session';
+import { BookOpen } from 'lucide-react';
 import { EditProfileDrawer } from '@/components/profile/EditProfileDrawer';
 
 type Props = {
@@ -61,6 +62,7 @@ async function ProfileContent({ params }: Props) {
               slug: true,
               title: true,
               authors: true,
+              coverUrl: true,
               pageCount: true,
             },
           },
@@ -81,9 +83,17 @@ async function ProfileContent({ params }: Props) {
       <section className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-4">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-stone-200 text-xl font-semibold text-stone-700">
-              {(profile.name ?? profile.username ?? 'F')[0]?.toUpperCase()}
-            </div>
+            {profile.image ? (
+              <img
+                src={profile.image}
+                alt={profile.name ?? `@${profile.username}`}
+                className="h-16 w-16 shrink-0 rounded-full border border-stone-200 object-cover"
+              />
+            ) : (
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-stone-200 text-xl font-semibold text-stone-700">
+                {(profile.name ?? profile.username ?? 'F')[0]?.toUpperCase()}
+              </div>
+            )}
             <div>
               <h1 className="text-2xl font-bold text-stone-900">
                 {profile.name ?? `@${profile.username}`}
@@ -146,19 +156,34 @@ async function ProfileContent({ params }: Props) {
             {profile.userBooks.map((item) => (
               <li
                 key={item.id}
-                className="rounded-xl border border-stone-200 p-4 transition hover:border-stone-300"
+                className="flex gap-3.5 rounded-xl border border-stone-200 p-4 transition hover:border-stone-300"
               >
-                <p className="font-medium text-stone-900">{item.book.title}</p>
-                <p className="text-xs text-stone-500">{item.book.authors.join(', ')}</p>
-                <div className="mt-2 flex items-center justify-between text-xs text-stone-600">
-                  <span>{item.status}</span>
-                  {item.book.pageCount ? (
-                    <span>
-                      p. {item.currentPage} / {item.book.pageCount}
-                    </span>
-                  ) : (
-                    <span>p. {item.currentPage}</span>
-                  )}
+                {item.book.coverUrl ? (
+                  <img
+                    src={item.book.coverUrl}
+                    alt={`Capa de ${item.book.title}`}
+                    className="h-20 w-14 shrink-0 rounded-lg border border-stone-200 object-cover"
+                  />
+                ) : (
+                  <div className="flex h-20 w-14 shrink-0 items-center justify-center rounded-lg border border-stone-200 bg-stone-100 text-stone-400">
+                    <BookOpen className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                )}
+                <div className="flex min-w-0 flex-1 flex-col justify-between">
+                  <div>
+                    <p className="truncate font-medium text-stone-900">{item.book.title}</p>
+                    <p className="truncate text-xs text-stone-500">{item.book.authors.join(', ')}</p>
+                  </div>
+                  <div className="mt-2 flex items-center justify-between text-xs text-stone-600">
+                    <span>{item.status}</span>
+                    {item.book.pageCount ? (
+                      <span>
+                        p. {item.currentPage} / {item.book.pageCount}
+                      </span>
+                    ) : (
+                      <span>p. {item.currentPage}</span>
+                    )}
+                  </div>
                 </div>
               </li>
             ))}
