@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { AuthModalTrigger } from "@/components/auth/AuthModalTrigger";
 import {
   ArrowRight,
   BookOpen,
@@ -261,18 +262,18 @@ export default function HomePage() {
           Crie sua conta em segundos, monte sua estante e entre em um clube.
         </p>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
-          <Link
-            href="/cadastro"
+          <AuthModalTrigger
+            initialTab="register"
             className="rounded-xl bg-amber-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-amber-500"
           >
             Criar minha conta
-          </Link>
-          <Link
-            href="/entrar"
+          </AuthModalTrigger>
+          <AuthModalTrigger
+            initialTab="login"
             className="rounded-xl border border-stone-700 px-6 py-3 text-sm font-semibold text-stone-200 transition hover:bg-stone-800"
           >
             Já tenho conta
-          </Link>
+          </AuthModalTrigger>
         </div>
       </section>
     </main>

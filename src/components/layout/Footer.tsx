@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AuthModalTrigger } from "@/components/auth/AuthModalTrigger";
 
 export function Footer() {
   return (
@@ -12,9 +13,9 @@ export function Footer() {
           <Link href="/explorar" className="hover:text-stone-900">
             Explorar clubes
           </Link>
-          <Link href="/entrar" className="hover:text-stone-900">
+          <AuthModalTrigger initialTab="login" className="hover:text-stone-900">
             Entrar
-          </Link>
+          </AuthModalTrigger>
         </div>
       </div>
     </footer>

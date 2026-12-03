@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { connection } from 'next/server';
 import { db } from '@/lib/db';
 import { getCurrentUser } from '@/lib/session';
 import { EditProfileDrawer } from '@/components/profile/EditProfileDrawer';
@@ -27,6 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 async function ProfileContent({ params }: Props) {
+  await connection();
   const { username } = await params;
   const currentUser = await getCurrentUser();
 

@@ -1,6 +1,7 @@
 'use client';
 
-import { useActionState, useState } from 'react';
+import { useActionState, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Coffee, X } from 'lucide-react';
 import {
   loginWithCredentials,
@@ -22,6 +23,17 @@ export function AuthModal({
   onClose,
 }: AuthModalProps) {
   const [tab, setTab] = useState<'login' | 'register'>(initialTab);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (isOpen) {
+      setTab(initialTab);
+    }
+  }, [isOpen, initialTab]);
   const [loginState, loginAction, isLoginPending] = useActionState(
     loginWithCredentials,
     initialState,
@@ -31,9 +43,9 @@ export function AuthModal({
     initialState,
   );
 
-  if (!isOpen) return null;
+  if (!isOpen || !mounted) return null;
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/20 p-4 backdrop-blur-sm"
       onClick={onClose}
@@ -41,7 +53,7 @@ export function AuthModal({
       <div
         role="dialog"
         aria-modal="true"
-        className="relative w-full max-w-md rounded-3xl border border-stone-200 bg-white p-7 shadow-xl"
+        className="relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl border border-stone-200 bg-white p-7 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -191,6 +203,7 @@ export function AuthModal({
           </form>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
