@@ -13,11 +13,7 @@ export default function EntrarPage() {
   return (
     <main className="mx-auto flex min-h-[80vh] max-w-md flex-col justify-center px-4 py-12">
       <div className="rounded-3xl border border-stone-200 bg-white p-8 shadow-sm">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-900">
-          <Coffee className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
-          Fika
-        </span>
-        <h1 className="mt-4 text-2xl font-bold tracking-tight text-stone-900">Entrar</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-stone-900">Entrar</h1>
         <p className="mt-1 text-sm text-stone-600">
           Bom te ver de volta.
         </p>

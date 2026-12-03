@@ -65,12 +65,7 @@ export function AuthModal({
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
 
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-900">
-          <Coffee className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
-          Fika
-        </span>
-
-        <div className="mt-4 flex gap-2 rounded-xl bg-stone-100 p-1">
+        <div className="mt-2 flex gap-2 rounded-xl bg-stone-100 p-1">
           <button
             type="button"
             onClick={() => setTab('login')}

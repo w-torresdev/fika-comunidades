@@ -112,17 +112,12 @@ export default function HomePage() {
       {/* Hero */}
       <section className="grid items-center gap-12 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3.5 py-1 text-xs font-medium text-amber-900">
-            <Coffee className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
-            Clubes de leitura sem spoiler
-          </span>
-          <h1 className="mt-5 text-4xl font-bold tracking-tight text-stone-900 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
+          <h1 className="text-4xl font-bold tracking-tight text-stone-900 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
             Um café, um bom livro e papo no seu ritmo.
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-stone-600 sm:text-lg">
-            Sabe quando você ainda está no começo do livro e já toma spoiler no
-            grupo? No Fika você marca a página em que parou e só vê comentários
-            até ali.
+            Crie ou participe de clubes de leitura, monte sua estante, acompanhe
+            o progresso dos amigos e converse sobre cada capítulo — sem spoilers.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
