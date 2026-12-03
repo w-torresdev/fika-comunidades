@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Coffee, Compass, PlusCircle } from "lucide-react";
+import { Coffee, Compass } from "lucide-react";
+import { NavbarAuthButtons } from "./NavbarAuthButtons";
 
 export function Navbar() {
   return (
@@ -24,13 +25,7 @@ export function Navbar() {
             <Compass className="h-4 w-4" aria-hidden="true" />
             <span>Explorar</span>
           </Link>
-          <Link
-            href="/novo-clube"
-            className="flex items-center gap-1.5 rounded-md bg-amber-800 px-3 py-1.5 text-stone-50 transition-colors hover:bg-amber-900"
-          >
-            <PlusCircle className="h-4 w-4" aria-hidden="true" />
-            <span>Criar clube</span>
-          </Link>
+          <NavbarAuthButtons />
         </nav>
       </div>
     </header>

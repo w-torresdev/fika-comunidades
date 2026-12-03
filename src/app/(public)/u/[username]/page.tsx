@@ -1,9 +1,9 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
 import { db } from '@/lib/db';
 import { getCurrentUser } from '@/lib/session';
+import { EditProfileDrawer } from '@/components/profile/EditProfileDrawer';
 
 type Props = {
   params: Promise<{ username: string }>;
@@ -96,12 +96,12 @@ async function ProfileContent({ params }: Props) {
           </div>
 
           {isOwner && (
-            <Link
-              href="/configuracoes"
-              className="inline-flex shrink-0 items-center justify-center rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition hover:bg-stone-50"
-            >
-              Editar perfil
-            </Link>
+            <EditProfileDrawer
+              initialName={profile.name ?? ''}
+              initialBio={profile.bio ?? ''}
+              initialImage={profile.image ?? ''}
+              initialIsPublicShelf={profile.isPublicShelf}
+            />
           )}
         </div>
 
