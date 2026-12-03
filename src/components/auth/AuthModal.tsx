@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
@@ -22,23 +22,28 @@ type AuthModalProps = {
 
 const initialState: AuthActionState = {};
 
+const subscribeNoop = () => () => {};
+
 export function AuthModal({
   isOpen,
   initialTab = "login",
   onClose,
 }: AuthModalProps) {
   const [tab, setTab] = useState<"login" | "register">(initialTab);
-  const [mounted, setMounted] = useState(false);
+  // Portal só no cliente: false no SSR, true após a hidratação, sem setState em effect.
+  const mounted = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  );
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (isOpen) {
-      setTab(initialTab);
-    }
-  }, [isOpen, initialTab]);
+  // Ao abrir (ou trocar a aba inicial com o modal aberto), volta para a aba pedida.
+  // Ajuste de estado durante o render, em vez de effect: https://react.dev/learn/you-might-not-need-an-effect
+  const [prevOpenKey, setPrevOpenKey] = useState({ isOpen, initialTab });
+  if (prevOpenKey.isOpen !== isOpen || prevOpenKey.initialTab !== initialTab) {
+    setPrevOpenKey({ isOpen, initialTab });
+    if (isOpen) setTab(initialTab);
+  }
 
   useEffect(() => {
     if (!isOpen) return;
