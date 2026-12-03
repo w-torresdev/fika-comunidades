@@ -1,7 +1,7 @@
 # Fika — Modelagem de Dados (PostgreSQL + Prisma ORM)
 
 **Versão:** 1.0  
-**SGBD:** PostgreSQL 16+ (Neon / Supabase)  
+**SGBD:** PostgreSQL 16+ (Dedicado / Self-hosted via Docker, VPS ou RDS)  
 **ORM:** Prisma ORM (pronto para `prisma migrate`)  
 
 ---
@@ -61,7 +61,6 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
-  directUrl = env("DIRECT_URL") // Recomendado para Neon / Supabase com PgBouncer
 }
 
 // ============================================================================

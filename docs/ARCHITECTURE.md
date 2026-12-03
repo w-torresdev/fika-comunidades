@@ -13,7 +13,7 @@ O Fika adota uma arquitetura **Monólito Modular orientado a Domínios** sobre *
 | :--- | :--- | :--- |
 | **Framework Full-Stack** | Next.js 15+ (App Router, React 19) | RSC nativos (zero vazamento de spoilers no bundle/HTML), `generateMetadata`, `opengraph-image`, Server Actions e cache por tags (`revalidateTag`). |
 | **Linguagem & Validação** | TypeScript (strict) + Zod | Tipagem fim-a-fim do banco até o formulário; contratos validados na borda de todas as Server Actions e Route Handlers. |
-| **Banco de Dados** | PostgreSQL (Neon ou Supabase) | Integridade referencial forte, suporte a índices parciais, `pg_trgm` (busca fuzzy) e enums nativos. |
+| **Banco de Dados** | PostgreSQL 16+ (Dedicado / Self-hosted via Docker, VPS ou RDS/Cloud SQL) | Banco relacional completo sem lock-in, com integridade referencial forte, índices parciais, `pg_trgm` (busca fuzzy) e enums nativos. |
 | **ORM** | Prisma ORM | Schema declarativo único, migrações versionadas, tipagem gerada e excelente integração com Auth.js Adapter. |
 | **Autenticação** | Auth.js v5 (NextAuth) com Prisma Adapter | Controle total dos dados de usuário no PostgreSQL, sem custo por MAU, suporte nativo a Server Components, Server Actions e middleware. **Decisão aprovada.** |
 | **Armazenamento de Mídia** | Cloudflare R2 (S3-compatible) + Presigned URLs | Custo zero de egress, controle fino de chaves e suporte a URLs assinadas para mídia de posts com spoiler. **Decisão aprovada.** |
