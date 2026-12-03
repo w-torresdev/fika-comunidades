@@ -14,6 +14,7 @@ import {
 import { db } from "@/lib/db";
 
 async function FeaturedClubs() {
+  "use cache";
   const clubs = await db.club.findMany({
     where: { privacy: "PUBLIC" },
     take: 3,
