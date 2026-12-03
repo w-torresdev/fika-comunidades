@@ -14,12 +14,12 @@ export default function AppLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="flex min-h-screen flex-col bg-paper text-ink-strong">
       <Navbar />
       <Suspense
         fallback={
           <div className="mx-auto flex flex-1 max-w-4xl items-center justify-center px-4">
-            <div className="h-8 w-8 animate-spin rounded-full border-2 border-accent border-t-transparent" />
+            <div className="h-8 w-8 animate-spin rounded-full border-2 border-ink border-t-transparent" />
           </div>
         }
       >

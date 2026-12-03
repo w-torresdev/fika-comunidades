@@ -21,7 +21,7 @@ async function NavbarUserSection() {
     <div className="flex items-center gap-2">
       <Link
         href={profileHref}
-        className="flex items-center gap-2 rounded-full border border-border-warm bg-surface py-1 pl-1 pr-3 text-sm font-medium text-foreground transition hover:border-accent/40 hover:bg-surface-subtle/50"
+        className="flex items-center gap-2 rounded-full border border-rule bg-paper-raised py-1 pl-1 pr-3 text-sm font-medium text-ink-strong transition hover:border-ink/40 hover:bg-paper-shade/50"
       >
         {user.image ? (
           <Image
@@ -32,7 +32,7 @@ async function NavbarUserSection() {
             className="h-6 w-6 rounded-full object-cover"
           />
         ) : (
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent-soft font-serif text-xs text-accent">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-paper-shade font-serif text-xs text-ink">
             {displayName[0]?.toUpperCase() ?? "F"}
           </span>
         )}
@@ -43,7 +43,7 @@ async function NavbarUserSection() {
         href="/configuracoes"
         aria-label="Configurações"
         title="Configurações"
-        className="rounded-lg p-1.5 text-ink-muted transition-colors hover:bg-surface-subtle hover:text-foreground"
+        className="rounded-[3px] p-1.5 text-ink-soft transition-colors hover:bg-paper-shade hover:text-ink-strong"
       >
         <Settings className="h-4 w-4" aria-hidden="true" />
       </Link>
@@ -53,7 +53,7 @@ async function NavbarUserSection() {
           type="submit"
           aria-label="Sair"
           title="Sair"
-          className="rounded-lg p-1.5 text-ink-muted transition-colors hover:bg-surface-subtle hover:text-accent"
+          className="rounded-[3px] p-1.5 text-ink-soft transition-colors hover:bg-paper-shade hover:text-margin"
         >
           <LogOut className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -64,30 +64,30 @@ async function NavbarUserSection() {
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border-warm bg-background/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-rule bg-paper/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link
           href="/"
-          className="text-foreground transition-opacity hover:opacity-85"
+          className="text-ink-strong transition-opacity hover:opacity-85"
         >
           <BrandMark size="md" />
         </Link>
 
         <nav
           aria-label="Navegação principal"
-          className="flex items-center gap-3 sm:gap-5 text-sm font-medium text-ink-muted"
+          className="flex items-center gap-3 sm:gap-5 text-sm font-medium text-ink-soft"
         >
           <Link
             href="/explorar"
             prefetch={false}
-            className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 transition-colors hover:bg-surface-subtle/70 hover:text-foreground"
+            className="flex items-center gap-1.5 rounded-[3px] px-2.5 py-1.5 transition-colors hover:bg-paper-shade/70 hover:text-ink-strong"
           >
             <Compass className="h-4 w-4" aria-hidden="true" />
             <span>Explorar</span>
           </Link>
           <Suspense
             fallback={
-              <div className="h-8 w-28 animate-pulse rounded-lg bg-surface-subtle" />
+              <div className="h-8 w-28 animate-pulse rounded-[3px] bg-paper-shade" />
             }
           >
             <NavbarUserSection />

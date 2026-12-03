@@ -71,13 +71,13 @@ export function AuthModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/25 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink-strong/25 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
-        className="relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl border border-border-warm bg-surface p-7 shadow-xl"
+        className="relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-[3px] border border-rule bg-paper-raised p-7 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">
@@ -86,20 +86,20 @@ export function AuthModal({
             type="button"
             onClick={onClose}
             aria-label="Fechar"
-            className="rounded-lg p-1.5 text-ink-faint transition hover:bg-surface-subtle hover:text-foreground"
+            className="rounded-[3px] p-1.5 text-ink-faint transition hover:bg-paper-shade hover:text-ink-strong"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="mt-5 flex gap-1.5 rounded-lg bg-surface-subtle p-1">
+        <div className="mt-5 flex gap-1.5 rounded-[3px] bg-paper-shade p-1">
           <button
             type="button"
             onClick={() => setTab("login")}
             className={`flex-1 rounded-md py-2 text-sm font-medium transition ${
               tab === "login"
-                ? "bg-surface text-foreground shadow-xs"
-                : "text-ink-muted hover:text-foreground"
+                ? "bg-paper-raised text-ink-strong shadow-xs"
+                : "text-ink-soft hover:text-ink-strong"
             }`}
           >
             Entrar
@@ -109,8 +109,8 @@ export function AuthModal({
             onClick={() => setTab("register")}
             className={`flex-1 rounded-md py-2 text-sm font-medium transition ${
               tab === "register"
-                ? "bg-surface text-foreground shadow-xs"
-                : "text-ink-muted hover:text-foreground"
+                ? "bg-paper-raised text-ink-strong shadow-xs"
+                : "text-ink-soft hover:text-ink-strong"
             }`}
           >
             Criar conta
@@ -119,17 +119,17 @@ export function AuthModal({
 
         <div className="mt-5">
           <GoogleSignInButton />
-          <div className="my-4 flex items-center gap-3 font-mono text-[11px] uppercase tracking-wider text-ink-faint">
-            <span className="h-px flex-1 bg-border-warm" />
+          <div className="my-4 flex items-center gap-3 font-serif text-[14px] italic text-ink-faint">
+            <span className="h-px flex-1 bg-rule" />
             <span>ou</span>
-            <span className="h-px flex-1 bg-border-warm" />
+            <span className="h-px flex-1 bg-rule" />
           </div>
         </div>
 
         {tab === "login" ? (
           <form action={loginAction} className="space-y-4">
             {loginState.error && (
-              <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-800">
+              <div className="border-l-2 border-margin bg-margin/5 px-3.5 py-2.5 text-sm text-margin">
                 {loginState.error}
               </div>
             )}
@@ -137,7 +137,7 @@ export function AuthModal({
             <div>
               <label
                 htmlFor="modal-login-email"
-                className="block text-sm font-medium text-foreground"
+                className="block text-sm font-medium text-ink-strong"
               >
                 Email
               </label>
@@ -156,7 +156,7 @@ export function AuthModal({
             <div>
               <label
                 htmlFor="modal-login-password"
-                className="block text-sm font-medium text-foreground"
+                className="block text-sm font-medium text-ink-strong"
               >
                 Senha
               </label>
@@ -184,7 +184,7 @@ export function AuthModal({
         ) : (
           <form action={registerAction} className="space-y-4">
             {registerState.error && (
-              <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-800">
+              <div className="border-l-2 border-margin bg-margin/5 px-3.5 py-2.5 text-sm text-margin">
                 {registerState.error}
               </div>
             )}
@@ -192,7 +192,7 @@ export function AuthModal({
             <div>
               <label
                 htmlFor="modal-register-name"
-                className="block text-sm font-medium text-foreground"
+                className="block text-sm font-medium text-ink-strong"
               >
                 Nome
               </label>
@@ -210,7 +210,7 @@ export function AuthModal({
             <div>
               <label
                 htmlFor="modal-register-email"
-                className="block text-sm font-medium text-foreground"
+                className="block text-sm font-medium text-ink-strong"
               >
                 Email
               </label>
@@ -228,7 +228,7 @@ export function AuthModal({
             <div>
               <label
                 htmlFor="modal-register-password"
-                className="block text-sm font-medium text-foreground"
+                className="block text-sm font-medium text-ink-strong"
               >
                 Senha (mínimo 8 caracteres)
               </label>

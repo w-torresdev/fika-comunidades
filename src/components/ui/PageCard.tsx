@@ -28,7 +28,7 @@ export function PageCard({
 }: PageCardProps) {
   return (
     <Tag
-      className={`relative border border-rule bg-paper-raised ${stack ? "page-stack mb-[7px]" : ""} ${PADDING_CLASSES[padding]} ${className}`}
+      className={`relative border border-rule bg-paper-raised ${stack ? "page-stack" : ""} ${PADDING_CLASSES[padding]} ${className}`}
       {...props}
     >
       {dogEar && <span className="dog-ear" aria-hidden="true" />}

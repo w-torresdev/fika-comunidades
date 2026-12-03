@@ -1,32 +1,32 @@
 import Link from "next/link";
 import { AuthModalTrigger } from "@/components/auth/AuthModalTrigger";
 import { BrandMark } from "@/components/ui/BrandMark";
+import { ChapterLabel } from "@/components/ui/ChapterLabel";
+import { Footnote } from "@/components/ui/Footnote";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border-warm bg-surface-subtle/50 text-sm text-ink-muted">
+    <footer className="border-t border-rule bg-paper-shade/60 text-sm text-ink-soft">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           <div className="md:col-span-6">
-            <Link href="/" className="inline-block text-foreground">
+            <Link href="/" className="inline-block text-ink-strong">
               <BrandMark size="md" />
             </Link>
-            <p className="mt-3 max-w-sm font-serif text-base italic leading-relaxed text-ink-muted">
+            <p className="mt-3 max-w-sm font-serif text-base italic leading-relaxed text-ink-soft">
               &ldquo;Para quem sublinha margens e guarda conversa para o próximo
               capítulo.&rdquo;
             </p>
           </div>
 
           <div className="md:col-span-3">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-ink-faint">
-              Leitura & Clubes
-            </p>
+            <ChapterLabel>Leitura & clubes</ChapterLabel>
             <ul className="mt-3 space-y-2">
               <li>
                 <Link
                   href="/explorar"
                   prefetch={false}
-                  className="transition-colors hover:text-foreground"
+                  className="transition-colors hover:text-ink"
                 >
                   Explorar clubes
                 </Link>
@@ -35,7 +35,7 @@ export function Footer() {
                 <Link
                   href="/configuracoes"
                   prefetch={false}
-                  className="transition-colors hover:text-foreground"
+                  className="transition-colors hover:text-ink"
                 >
                   Minha estante e conta
                 </Link>
@@ -44,14 +44,12 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-ink-faint">
-              Participar
-            </p>
+            <ChapterLabel>Participar</ChapterLabel>
             <ul className="mt-3 space-y-2">
               <li>
                 <AuthModalTrigger
                   initialTab="login"
-                  className="transition-colors hover:text-foreground"
+                  className="transition-colors hover:text-ink"
                 >
                   Entrar na minha conta
                 </AuthModalTrigger>
@@ -59,7 +57,7 @@ export function Footer() {
               <li>
                 <AuthModalTrigger
                   initialTab="register"
-                  className="transition-colors hover:text-foreground"
+                  className="transition-colors hover:text-ink"
                 >
                   Criar conta gratuita
                 </AuthModalTrigger>
@@ -68,9 +66,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-border-warm pt-6 font-mono text-[11px] uppercase tracking-wider text-ink-faint sm:flex-row sm:items-center">
-          <span>EX-LIBRIS FIKA · EDIÇÃO BRASILEIRA</span>
-          <span>LEITURA COMPARTILHADA SEM SPOILERS</span>
+        <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-rule pt-6 sm:flex-row sm:items-center">
+          <Footnote>ex-libris Fika · edição brasileira</Footnote>
+          <Footnote n={2}>leitura compartilhada, sem spoilers</Footnote>
         </div>
       </div>
     </footer>
