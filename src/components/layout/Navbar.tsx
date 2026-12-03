@@ -1,9 +1,10 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Coffee, Compass, LogOut, Settings } from "lucide-react";
+import { Compass, LogOut, Settings } from "lucide-react";
 import { getCurrentUser } from "@/lib/session";
 import { logoutAction } from "@/app/(auth)/actions";
+import { BrandMark } from "@/components/ui/BrandMark";
 import { NavbarAuthButtons } from "./NavbarAuthButtons";
 
 async function NavbarUserSection() {
@@ -20,7 +21,7 @@ async function NavbarUserSection() {
     <div className="flex items-center gap-2">
       <Link
         href={profileHref}
-        className="flex items-center gap-2 rounded-full border border-stone-200 bg-white py-1 pl-1 pr-3 text-sm font-medium text-stone-800 transition hover:border-amber-300 hover:bg-amber-50/50"
+        className="flex items-center gap-2 rounded-full border border-border-warm bg-surface py-1 pl-1 pr-3 text-sm font-medium text-foreground transition hover:border-accent/40 hover:bg-surface-subtle/50"
       >
         {user.image ? (
           <Image
@@ -31,7 +32,7 @@ async function NavbarUserSection() {
             className="h-6 w-6 rounded-full object-cover"
           />
         ) : (
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-100 text-xs font-semibold text-amber-900">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent-soft font-serif text-xs text-accent">
             {displayName[0]?.toUpperCase() ?? "F"}
           </span>
         )}
@@ -42,7 +43,7 @@ async function NavbarUserSection() {
         href="/configuracoes"
         aria-label="Configurações"
         title="Configurações"
-        className="rounded-md p-1.5 text-stone-600 transition-colors hover:bg-stone-200/60 hover:text-stone-900"
+        className="rounded-lg p-1.5 text-ink-muted transition-colors hover:bg-surface-subtle hover:text-foreground"
       >
         <Settings className="h-4 w-4" aria-hidden="true" />
       </Link>
@@ -52,7 +53,7 @@ async function NavbarUserSection() {
           type="submit"
           aria-label="Sair"
           title="Sair"
-          className="rounded-md p-1.5 text-stone-600 transition-colors hover:bg-stone-200/60 hover:text-red-700"
+          className="rounded-lg p-1.5 text-ink-muted transition-colors hover:bg-surface-subtle hover:text-accent"
         >
           <LogOut className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -63,31 +64,30 @@ async function NavbarUserSection() {
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-40 border-b border-stone-200 bg-stone-50/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border-warm bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link
           href="/"
-          className="flex items-center gap-2 text-lg font-semibold tracking-tight text-stone-900"
+          className="text-foreground transition-opacity hover:opacity-85"
         >
-          <Coffee className="h-5 w-5 text-amber-700" aria-hidden="true" />
-          <span>Fika</span>
+          <BrandMark size="md" />
         </Link>
 
         <nav
           aria-label="Navegação principal"
-          className="flex items-center gap-4 text-sm font-medium text-stone-700"
+          className="flex items-center gap-3 sm:gap-5 text-sm font-medium text-ink-muted"
         >
           <Link
             href="/explorar"
             prefetch={false}
-            className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 transition-colors hover:bg-stone-200/60 hover:text-stone-900"
+            className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 transition-colors hover:bg-surface-subtle/70 hover:text-foreground"
           >
             <Compass className="h-4 w-4" aria-hidden="true" />
             <span>Explorar</span>
           </Link>
           <Suspense
             fallback={
-              <div className="h-8 w-28 animate-pulse rounded-md bg-stone-200/70" />
+              <div className="h-8 w-28 animate-pulse rounded-lg bg-surface-subtle" />
             }
           >
             <NavbarUserSection />

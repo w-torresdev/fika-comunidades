@@ -41,7 +41,7 @@ export function Avatar({
 
   return (
     <div
-      className={`flex shrink-0 items-center justify-center rounded-full border border-border-warm bg-amber-100 font-serif font-bold text-accent ${cls} ${className}`}
+      className={`flex shrink-0 items-center justify-center rounded-full border border-border-warm bg-accent-soft font-serif font-normal text-accent ${cls} ${className}`}
       aria-label={alt}
     >
       {initial}

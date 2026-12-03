@@ -1,14 +1,16 @@
-'use client';
+"use client";
 
-import { loginWithGoogle } from '@/app/(auth)/actions';
+import { loginWithGoogle } from "@/app/(auth)/actions";
+import { Button } from "@/components/ui/Button";
 
-export function GoogleSignInButton({ label = 'Continuar com Google' }: { label?: string }) {
+export function GoogleSignInButton({
+  label = "Continuar com Google",
+}: {
+  label?: string;
+}) {
   return (
     <form action={loginWithGoogle}>
-      <button
-        type="submit"
-        className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-stone-800 transition hover:bg-stone-50"
-      >
+      <Button type="submit" variant="outline" size="lg" className="w-full">
         <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
           <path
             d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -28,7 +30,7 @@ export function GoogleSignInButton({ label = 'Continuar com Google' }: { label?:
           />
         </svg>
         <span>{label}</span>
-      </button>
+      </Button>
     </form>
   );
 }

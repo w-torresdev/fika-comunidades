@@ -1,27 +1,34 @@
-'use client';
+"use client";
 
-import { useActionState } from 'react';
-import { completeOnboarding, type AuthActionState } from '@/app/(auth)/actions';
+import { useActionState } from "react";
+import { completeOnboarding, type AuthActionState } from "@/app/(auth)/actions";
+import { Button } from "@/components/ui/Button";
 
 const initialState: AuthActionState = {};
 
 export function OnboardingForm() {
-  const [state, formAction, isPending] = useActionState(completeOnboarding, initialState);
+  const [state, formAction, isPending] = useActionState(
+    completeOnboarding,
+    initialState
+  );
 
   return (
     <form action={formAction} className="mt-6 space-y-4">
       {state.error && (
-        <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+        <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-800">
           {state.error}
         </div>
       )}
 
       <div>
-        <label htmlFor="username" className="block text-sm font-medium text-stone-700">
+        <label
+          htmlFor="username"
+          className="block text-sm font-medium text-foreground"
+        >
           Username
         </label>
-        <div className="mt-1 flex items-center rounded-lg border border-stone-300 px-3 py-2 focus-within:border-stone-900">
-          <span className="text-sm text-stone-400">@</span>
+        <div className="mt-1.5 flex items-center rounded-lg border border-border-warm bg-surface px-3.5 py-2.5 focus-within:ring-2 focus-within:ring-accent">
+          <span className="font-mono text-sm text-ink-faint">@</span>
           <input
             id="username"
             name="username"
@@ -30,22 +37,24 @@ export function OnboardingForm() {
             minLength={3}
             maxLength={24}
             pattern="[a-z0-9_]+"
-            className="ml-1 w-full bg-white text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none"
+            className="ml-1.5 w-full bg-transparent text-sm text-foreground placeholder:text-ink-faint focus:outline-none"
             placeholder="alice_leitora"
           />
         </div>
-        <p className="mt-1 text-xs text-stone-500">
+        <p className="mt-1.5 font-mono text-[11px] text-ink-faint">
           Apenas letras minúsculas, números e underscore (_).
         </p>
       </div>
 
-      <button
+      <Button
         type="submit"
-        disabled={isPending}
-        className="w-full rounded-lg bg-stone-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-stone-800 disabled:opacity-50"
+        variant="ink"
+        size="lg"
+        isLoading={isPending}
+        className="w-full"
       >
-        {isPending ? 'Salvando...' : 'Concluir cadastro'}
-      </button>
+        {isPending ? "Salvando..." : "Concluir cadastro"}
+      </Button>
     </form>
   );
 }

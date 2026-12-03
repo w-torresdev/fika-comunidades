@@ -1,9 +1,15 @@
-'use client';
+"use client";
 
-import { useActionState, useState, type ChangeEvent } from 'react';
-import Image from 'next/image';
-import { Upload } from 'lucide-react';
-import { updateProfileSettings, logoutAction, type AuthActionState } from '@/app/(auth)/actions';
+import { useActionState, useState, type ChangeEvent } from "react";
+import { Upload } from "lucide-react";
+import {
+  updateProfileSettings,
+  logoutAction,
+  type AuthActionState,
+} from "@/app/(auth)/actions";
+import { Avatar } from "@/components/ui/Avatar";
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
 
 type SettingsFormProps = {
   initialName: string;
@@ -20,7 +26,10 @@ export function SettingsForm({
   initialImage,
   initialIsPublicShelf,
 }: SettingsFormProps) {
-  const [state, formAction, isPending] = useActionState(updateProfileSettings, initialState);
+  const [state, formAction, isPending] = useActionState(
+    updateProfileSettings,
+    initialState
+  );
   const [imageUrl, setImageUrl] = useState(initialImage);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -33,16 +42,16 @@ export function SettingsForm({
     setIsUploading(true);
     try {
       const body = new FormData();
-      body.append('file', file);
-      const res = await fetch('/api/upload', { method: 'POST', body });
+      body.append("file", file);
+      const res = await fetch("/api/upload", { method: "POST", body });
       const data = (await res.json()) as { url?: string; error?: string };
       if (!res.ok || !data.url) {
-        setUploadError(data.error ?? 'Erro ao enviar imagem.');
+        setUploadError(data.error ?? "Erro ao enviar imagem.");
         return;
       }
       setImageUrl(data.url);
     } catch {
-      setUploadError('Erro ao enviar imagem.');
+      setUploadError("Erro ao enviar imagem.");
     } finally {
       setIsUploading(false);
     }
@@ -52,21 +61,24 @@ export function SettingsForm({
     <div className="mt-6 space-y-6">
       <form action={formAction} className="space-y-4">
         {state.error && (
-          <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+          <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-800">
             {state.error}
           </div>
         )}
         {state.success && (
-          <div className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+          <div className="rounded-lg border border-sage/30 bg-sage-soft px-3.5 py-2.5 text-sm text-sage">
             {state.success}
           </div>
         )}
 
         <div>
-          <label htmlFor="name" className="block text-sm font-medium text-stone-700">
+          <label
+            htmlFor="name"
+            className="block text-sm font-medium text-foreground"
+          >
             Nome
           </label>
-          <input
+          <Input
             id="name"
             name="name"
             type="text"
@@ -74,12 +86,15 @@ export function SettingsForm({
             minLength={2}
             maxLength={80}
             defaultValue={initialName}
-            className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-800 focus:outline-none"
+            className="mt-1.5"
           />
         </div>
 
         <div>
-          <label htmlFor="bio" className="block text-sm font-medium text-stone-700">
+          <label
+            htmlFor="bio"
+            className="block text-sm font-medium text-foreground"
+          >
             Bio
           </label>
           <textarea
@@ -88,32 +103,28 @@ export function SettingsForm({
             rows={3}
             maxLength={280}
             defaultValue={initialBio}
-            className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-800 focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-border-warm bg-surface px-3.5 py-2.5 text-sm text-foreground placeholder:text-ink-faint transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             placeholder="Conte sobre seus gêneros favoritos..."
           />
         </div>
 
         <div>
-          <label htmlFor="image" className="block text-sm font-medium text-stone-700">
+          <label
+            htmlFor="image"
+            className="block text-sm font-medium text-foreground"
+          >
             Foto de perfil
           </label>
           <div className="mt-2 flex items-center gap-4">
-            {imageUrl ? (
-              <Image
-                src={imageUrl}
-                alt="Prévia do avatar"
-                width={56}
-                height={56}
-                className="h-14 w-14 shrink-0 rounded-full border border-stone-200 object-cover"
-              />
-            ) : (
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-stone-200 text-lg font-semibold text-stone-700">
-                {(initialName || 'F')[0]?.toUpperCase()}
-              </div>
-            )}
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs font-medium text-stone-700 transition hover:bg-stone-50">
+            <Avatar
+              src={imageUrl || null}
+              alt="Prévia do avatar"
+              fallback={initialName || "F"}
+              size="lg"
+            />
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-border-warm bg-surface px-3.5 py-2 text-xs font-medium text-foreground transition hover:bg-surface-subtle/60">
               <Upload className="h-4 w-4" aria-hidden="true" />
-              <span>{isUploading ? 'Enviando...' : 'Escolher imagem'}</span>
+              <span>{isUploading ? "Enviando..." : "Escolher imagem"}</span>
               <input
                 type="file"
                 accept="image/jpeg,image/png,image/webp,image/gif"
@@ -124,15 +135,15 @@ export function SettingsForm({
             </label>
           </div>
           {uploadError && (
-            <p className="mt-1.5 text-xs text-red-600">{uploadError}</p>
+            <p className="mt-1.5 text-xs text-rose-700">{uploadError}</p>
           )}
-          <input
+          <Input
             id="image"
             name="image"
             type="text"
             value={imageUrl}
             onChange={(e) => setImageUrl(e.target.value)}
-            className="mt-2 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-800 focus:outline-none"
+            className="mt-2.5"
             placeholder="Ou cole a URL da imagem (https://...)"
           />
         </div>
@@ -142,30 +153,29 @@ export function SettingsForm({
             type="checkbox"
             name="isPublicShelf"
             defaultChecked={initialIsPublicShelf}
-            className="h-4 w-4 rounded border-stone-300 text-stone-900"
+            className="h-4 w-4 rounded border-border-warm accent-accent"
           />
-          <span className="text-sm text-stone-700">
+          <span className="text-sm text-ink-muted">
             Tornar minha estante de leitura pública no perfil
           </span>
         </label>
 
-        <button
+        <Button
           type="submit"
-          disabled={isPending}
-          className="rounded-lg bg-stone-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-stone-800 disabled:opacity-50"
+          variant="ink"
+          size="lg"
+          isLoading={isPending}
+          className="w-full"
         >
-          {isPending ? 'Salvando...' : 'Salvar alterações'}
-        </button>
+          {isPending ? "Salvando..." : "Salvar alterações"}
+        </Button>
       </form>
 
-      <div className="border-t border-stone-200 pt-6">
+      <div className="border-t border-border-warm pt-5">
         <form action={logoutAction}>
-          <button
-            type="submit"
-            className="rounded-lg border border-red-200 px-4 py-2 text-sm font-medium text-red-700 transition hover:bg-red-50"
-          >
+          <Button type="submit" variant="outline" size="md" className="w-full">
             Sair da conta
-          </button>
+          </Button>
         </form>
       </div>
     </div>

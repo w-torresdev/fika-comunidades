@@ -4,25 +4,29 @@ type BadgeVariant = "default" | "accent" | "success" | "warning" | "neutral";
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   variant?: BadgeVariant;
+  mono?: boolean;
 }
 
 const VARIANT_CLASSES: Record<BadgeVariant, string> = {
-  default: "bg-stone-100 text-stone-700",
-  accent: "bg-amber-100/80 text-accent",
-  success: "bg-emerald-100 text-emerald-900",
-  warning: "bg-amber-100 text-amber-900",
-  neutral: "bg-stone-200 text-stone-700",
+  default: "bg-surface-subtle text-ink-muted",
+  accent: "bg-accent-soft text-accent",
+  success: "bg-sage-soft text-sage",
+  warning: "bg-accent-soft text-accent",
+  neutral: "bg-surface-subtle text-foreground",
 };
 
 export function Badge({
   className = "",
   variant = "default",
+  mono = false,
   children,
   ...props
 }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium ${VARIANT_CLASSES[variant]} ${className}`}
+      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-medium ${
+        mono ? "font-mono text-[11px] uppercase tracking-wider" : "text-xs"
+      } ${VARIANT_CLASSES[variant]} ${className}`}
       {...props}
     >
       {children}
