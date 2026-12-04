@@ -99,6 +99,10 @@ A arquitetura e o planejamento detalhado ficam em `/docs`:
 
 ---
 
-## 📄 Licença
+## 📄 Licença e Direitos Autorais
 
-Este projeto está sob a licença MIT.
+**Copyright (c) 2026 William Torres. Todos os direitos reservados (All Rights Reserved).**
+
+Este repositório é público estritamente para fins de **portfólio, estudo de arquitetura e avaliação técnica**.
+
+Não é permitido copiar, modificar, redistribuir, hospedar ou utilizar este código-fonte (no todo ou em parte) para fins comerciais ou projetos derivados sem autorização prévia e expressa por escrito do autor.
